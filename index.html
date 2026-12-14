@@ -1,0 +1,3543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>INORG &amp; ORG CHEM LAB Question Bank &amp; Exam Simulator</title>
+
+  <!-- iOS Safari Web App / Add to Home Screen Meta Tags -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="INORG Lab Sim" />
+  <meta name="theme-color" content="#0f4c5c" />
+
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              200: '#99f6e4',
+              500: '#14b8a6',
+              600: '#0d9488',
+              700: '#0f766e',
+              800: '#115e59',
+              900: '#0f4c5c',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased min-h-screen flex flex-col selection:bg-brand-100 selection:text-brand-900">
+
+  <!-- Sticky Top App Bar -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-brand-900 text-white flex items-center justify-center font-extrabold text-xs shadow-sm tracking-tight">
+          LAB+
+        </div>
+        <div>
+          <h1 class="text-sm sm:text-base font-extrabold text-slate-900 leading-tight tracking-tight">
+            INORG &amp; ORG CHEM LAB <span class="text-brand-600">Question Bank &amp; Simulator</span>
+          </h1>
+          <p class="text-[11px] text-slate-500 font-medium">
+            Shuffle · Add · Edit · Replace · Offline PWA
+          </p>
+        </div>
+      </div>
+
+      <!-- Top Action Controls -->
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <button id="btnOpenManage" type="button"
+          class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-brand-50 hover:bg-brand-100 text-brand-900 border border-brand-200 transition flex items-center gap-1.5">
+          <span>+ Manage Bank</span>
+          <span id="totalBankBadge" class="px-1.5 py-0.5 text-[11px] rounded-md bg-brand-700 text-white font-bold">144</span>
+        </button>
+
+        <button id="btnOpenResetMenu" type="button"
+          class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 transition flex items-center gap-1.5">
+          <span>↻ Shuffle / Reset</span>
+        </button>
+
+        <button id="btnToggleNav" type="button"
+          class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition flex items-center gap-1.5 border border-slate-200">
+          <span>Grid</span>
+          <span id="navBadge" class="px-1.5 py-0.5 text-[11px] rounded-md bg-slate-800 text-white font-bold">0/144</span>
+        </button>
+
+        <button id="btnDownloadApp" type="button" title="Download standalone HTML file with your custom questions"
+          class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 transition hidden md:inline-flex items-center gap-1.5">
+          <span>Save HTML</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Live Progress Bar -->
+    <div class="w-full h-1.5 bg-slate-100">
+      <div id="topProgressBar" class="h-full bg-brand-600 transition-all duration-300" style="width: 0%"></div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-5 space-y-4">
+
+    <!-- Filter, Subset Size & Mode Strip -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-4 shadow-sm space-y-3">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+        <!-- Module Filter -->
+        <div class="md:col-span-5">
+          <label for="moduleFilter" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+            Laboratory Experiment / Topic Filter
+          </label>
+          <select id="moduleFilter"
+            class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-600">
+            <option value="ALL">All Lab Topics (Complete 144-Item Bank)</option>
+            <option value="1">Topic 1: Common Laboratory Apparatus &amp; Uses</option>
+            <option value="2">Topic 2: Common Lab Operations &amp; Dilution (N1V1=N2V2)</option>
+            <option value="3">Topic 3: Bunsen, Tirrill, Meker &amp; Blast Burners / Glass</option>
+            <option value="4">Topic 4: Chemistry by Observation, Volume &amp; Density</option>
+            <option value="5">Topic 5: Exp. 5 – Chemical Reactions in Aqueous Solutions</option>
+            <option value="6">Topic 6: Exp. 6 – Acids, Bases, Indicators, Salts &amp; Electrolytes</option>
+            <option value="7">Topic 7: Exp. 7 – Composition of Organic Compounds</option>
+            <option value="8">Topic 8: Exp. 8 – Differentiating Organic vs. Inorganic</option>
+            <option value="9">Topic 9: Exp. 9 – Hydroxyl &amp; Carbonyl Classification Tests</option>
+            <option value="10">Topic 10: Exp. 10 – Properties &amp; Reactions of Methanol &amp; Ethanol</option>
+            <option value="11">Topic 11: Properties &amp; Reactions of Formaldehyde</option>
+            <option value="12">Topic 12: Exp. 11 – Acetic Acid &amp; Esters</option>
+            <option value="FLAGGED">★ Flagged Items Only</option>
+            <option value="MISSED">✕ Incorrect Items Only</option>
+          </select>
+        </div>
+
+        <!-- Session Length / Subset -->
+        <div class="md:col-span-3">
+          <label for="subsetSelect" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+            Session Size
+          </label>
+          <select id="subsetSelect"
+            class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-600">
+            <option value="ALL">All Matching Items</option>
+            <option value="25">Quick Drill (25 Items)</option>
+            <option value="50">Half Lab Practical (50 Items)</option>
+            <option value="100">Full Lab Exam Sim (100 Items)</option>
+          </select>
+        </div>
+
+        <!-- Mode Selector -->
+        <div class="md:col-span-4">
+          <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+            Simulator Mode
+          </span>
+          <div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200">
+            <button id="modeStudy" type="button"
+              class="py-2 px-2.5 rounded-lg text-xs sm:text-sm font-bold transition bg-white text-brand-900 shadow-sm">
+              Instant Study
+            </button>
+            <button id="modeExam" type="button"
+              class="py-2 px-2.5 rounded-lg text-xs sm:text-sm font-bold transition text-slate-600 hover:text-slate-900">
+              Timed Exam
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Stats & Search Bar -->
+      <div class="pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
+        <div class="flex flex-wrap items-center gap-3 sm:gap-5">
+          <span class="font-semibold text-slate-600">
+            Answered: <strong id="statAnswered" class="text-slate-900">0</strong> / <span id="statTotal">144</span>
+          </span>
+          <span id="statScoreWrap" class="font-semibold text-slate-600">
+            Score: <strong id="statCorrect" class="text-emerald-600">0</strong>
+            (<span id="statPercent" class="font-bold text-slate-800">0%</span>)
+          </span>
+          <span class="font-semibold text-slate-600">
+            Flagged: <strong id="statFlagged" class="text-amber-600">0</strong>
+          </span>
+        </div>
+
+        <div class="flex items-center gap-2 w-full sm:w-auto justify-between sm:justify-end">
+          <div id="examTimerWrap" class="hidden items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-900 font-mono font-bold text-xs">
+            <span>⏱</span>
+            <span id="examTimerDisplay">00:00</span>
+          </div>
+
+          <button id="btnSubmitExam" type="button"
+            class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-brand-900 hover:bg-brand-800 text-white shadow-sm transition">
+            Score Summary
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Collapsible Question Navigator Grid -->
+    <section id="navigatorPanel" class="hidden bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-sm font-extrabold text-slate-800">Session Question Grid (Tap to Jump)</h2>
+        <div class="flex flex-wrap items-center gap-3 text-[11px] font-semibold text-slate-600">
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-slate-100 border border-slate-300 inline-block"></span> Unanswered</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-brand-600 inline-block"></span> Selected</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500 inline-block"></span> Correct</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500 inline-block"></span> Incorrect</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span> Flagged</span>
+        </div>
+      </div>
+      <div id="navigatorGrid" class="grid grid-cols-5 sm:grid-cols-10 md:grid-cols-12 gap-1.5 max-h-60 overflow-y-auto pr-1">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- Active Question Card -->
+    <section id="questionCard" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="qNumberBadge" class="px-3 py-1 rounded-xl bg-brand-900 text-white text-xs sm:text-sm font-extrabold">
+            Question 1 of 144
+          </span>
+          <span id="qModuleTag" class="px-2.5 py-1 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold">
+            Topic 1 · Common Laboratory Apparatus &amp; Uses
+          </span>
+          <span id="qCustomTag" class="hidden px-2 py-0.5 rounded-lg bg-purple-100 text-purple-800 text-[11px] font-bold">
+            Edited / Custom
+          </span>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <button id="btnQuickEditCurrent" type="button" title="Edit or replace this question"
+            class="px-2.5 py-1.5 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-600 transition">
+            ✎ Edit
+          </button>
+          <button id="btnFlagQuestion" type="button"
+            class="px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 hover:bg-amber-50 text-slate-600 transition flex items-center gap-1">
+            <span id="flagIcon">☆</span>
+            <span id="flagText">Flag</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Question Stem -->
+      <div class="space-y-4">
+        <h2 id="qStem" class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed">
+          Loading question...
+        </h2>
+
+        <!-- Options List -->
+        <div id="optionsContainer" class="space-y-2.5">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Rationale Box -->
+      <div id="rationaleBox" class="hidden rounded-2xl p-4 border text-sm leading-relaxed space-y-1.5">
+        <div class="flex items-center gap-2 font-extrabold" id="rationaleHeader"></div>
+        <p id="rationaleText" class="text-slate-700"></p>
+      </div>
+
+      <!-- Bottom Navigation Buttons -->
+      <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+        <button id="btnPrev" type="button"
+          class="px-4 py-3 rounded-xl text-sm font-bold bg-slate-100 hover:bg-slate-200 disabled:opacity-40 disabled:pointer-events-none text-slate-800 transition">
+          ← Previous
+        </button>
+
+        <span class="text-[11px] text-slate-400 font-medium hidden sm:inline">
+          Swipe left/right on mobile or use ← / → arrow keys
+        </span>
+
+        <button id="btnNext" type="button"
+          class="px-5 py-3 rounded-xl text-sm font-bold bg-brand-900 hover:bg-brand-800 text-white shadow-sm transition">
+          Next →
+        </button>
+      </div>
+    </section>
+
+    <!-- Results & Score Breakdown Section -->
+    <section id="resultsSection" class="hidden bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm space-y-6">
+      <div class="flex flex-wrap items-start justify-between gap-4 border-b border-slate-200 pb-4">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-brand-600">Performance Report</span>
+          <h2 class="text-2xl font-extrabold text-slate-900 mt-0.5">INORG &amp; ORG CHEM LAB Simulator Summary</h2>
+          <p id="resultSubtitle" class="text-sm text-slate-500 mt-1">Breakdown across active session laboratory topics</p>
+        </div>
+
+        <div class="flex items-center gap-4 bg-slate-50 px-4 py-3 rounded-2xl border border-slate-200">
+          <div class="text-center">
+            <div id="resScoreFraction" class="text-2xl font-extrabold text-brand-900">0 / 144</div>
+            <div class="text-[11px] font-bold uppercase text-slate-500">Raw Score</div>
+          </div>
+          <div class="h-8 w-px bg-slate-200"></div>
+          <div class="text-center">
+            <div id="resPercentage" class="text-2xl font-extrabold text-emerald-600">0%</div>
+            <div id="resRatingBadge" class="text-[11px] font-bold uppercase text-slate-500">Passing Benchmark: 75%</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-3">
+        <h3 class="text-sm font-extrabold text-slate-800 uppercase tracking-wide">Score Breakdown by Lab Topic</h3>
+        <div id="moduleBreakdownList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+
+      <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+        <button id="btnBackToQuestions" type="button"
+          class="px-4 py-2.5 rounded-xl text-sm font-bold bg-brand-900 hover:bg-brand-800 text-white transition">
+          Review Questions &amp; Rationales
+        </button>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btnFilterMissed" type="button"
+            class="px-4 py-2.5 rounded-xl text-sm font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 transition">
+            Review Incorrect Items Only
+          </button>
+          <button id="btnShuffleFromResults" type="button"
+            class="px-4 py-2.5 rounded-xl text-sm font-bold bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 transition">
+            ↻ Reset &amp; Shuffle New Run
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 1: SHUFFLE & RESET OPTIONS                                        -->
+  <!-- ======================================================================= -->
+  <div id="resetModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="text-lg font-extrabold text-slate-900">Shuffle &amp; Reset Options</h3>
+        <button type="button" id="closeResetModal" class="text-slate-400 hover:text-slate-700 font-bold text-lg px-2">✕</button>
+      </div>
+
+      <p class="text-xs text-slate-500 leading-relaxed">
+        Choose how you want to reset or randomize your current session. Your custom/edited questions stay safe in your bank.
+      </p>
+
+      <div class="space-y-2.5">
+        <button id="actResetAndShuffleAll" type="button"
+          class="w-full text-left p-3.5 rounded-xl border-2 border-brand-600 bg-brand-50 hover:bg-brand-100 transition">
+          <div class="text-sm font-extrabold text-brand-950">↻ Reset &amp; Shuffle Everything (Recommended)</div>
+          <div class="text-xs text-brand-800 mt-0.5">Clears all answers, resets timer, and randomizes both question order AND A/B/C/D choices.</div>
+        </button>
+
+        <button id="actShuffleChoicesOnly" type="button"
+          class="w-full text-left p-3.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 transition">
+          <div class="text-sm font-bold text-slate-900">⇄ Shuffle A/B/C/D Choices Only</div>
+          <div class="text-xs text-slate-500 mt-0.5">Randomizes option positions across all questions while keeping your current progress.</div>
+        </button>
+
+        <button id="actResetAnswersOnly" type="button"
+          class="w-full text-left p-3.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 transition">
+          <div class="text-sm font-bold text-slate-900">⟲ Reset Answers Only (Keep Order)</div>
+          <div class="text-xs text-slate-500 mt-0.5">Clears your selected answers and score without changing question order.</div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 2: MANAGE QUESTION BANK (ADD / EDIT / REPLACE / IMPORT / EXPORT)  -->
+  <!-- ======================================================================= -->
+  <div id="manageModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+      <!-- Modal Header -->
+      <div class="px-5 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2">
+        <div>
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Manage Lab Question Bank</h3>
+          <p class="text-xs text-slate-500">Add new questions, edit or replace existing items, or import/export JSON sets</p>
+        </div>
+        <button type="button" id="closeManageModal" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 font-bold text-sm">
+          Done ✕
+        </button>
+      </div>
+
+      <!-- Modal Tabs -->
+      <div class="px-5 pt-3 bg-white border-b border-slate-200 flex flex-wrap gap-2">
+        <button type="button" id="tabAddEdit"
+          class="px-4 py-2 text-xs sm:text-sm font-extrabold border-b-2 border-brand-700 text-brand-900">
+          + Add / Edit Question
+        </button>
+        <button type="button" id="tabBrowseBank"
+          class="px-4 py-2 text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-800">
+          Browse &amp; Replace Existing (<span id="tabBankCount">144</span>)
+        </button>
+        <button type="button" id="tabImportExport"
+          class="px-4 py-2 text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-800">
+          Import / Export / Restore
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-5 overflow-y-auto flex-1 space-y-4">
+
+        <!-- TAB 1: ADD / EDIT FORM -->
+        <form id="questionEditorForm" class="space-y-4">
+          <div id="editingBanner" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-amber-900" id="editingBannerText">Editing Question #1</span>
+            <button type="button" id="btnCancelEditMode" class="text-xs font-extrabold text-amber-800 underline">
+              Switch to Add New Question
+            </button>
+          </div>
+
+          <input type="hidden" id="editQuestionId" value="" />
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="inpModule" class="block text-xs font-bold text-slate-700 mb-1">Lab Experiment / Topic</label>
+              <select id="inpModule" required
+                class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-semibold text-slate-800">
+                <option value="1">Topic 1 · Common Laboratory Apparatus &amp; Uses</option>
+                <option value="2">Topic 2 · Common Lab Operations &amp; Dilution</option>
+                <option value="3">Topic 3 · Bunsen, Tirrill, Meker &amp; Blast Burners / Glass</option>
+                <option value="4">Topic 4 · Chemistry by Observation, Volume &amp; Density</option>
+                <option value="5">Topic 5 · Exp. 5 – Chemical Reactions in Aqueous Solutions</option>
+                <option value="6">Topic 6 · Exp. 6 – Acids, Bases, Indicators, Salts &amp; Electrolytes</option>
+                <option value="7">Topic 7 · Exp. 7 – Composition of Organic Compounds</option>
+                <option value="8">Topic 8 · Exp. 8 – Differentiating Organic vs. Inorganic</option>
+                <option value="9">Topic 9 · Exp. 9 – Hydroxyl &amp; Carbonyl Classification Tests</option>
+                <option value="10">Topic 10 · Exp. 10 – Methanol &amp; Ethanol Properties/Reactions</option>
+                <option value="11">Topic 11 · Properties &amp; Reactions of Formaldehyde</option>
+                <option value="12">Topic 12 · Exp. 11 – Acetic Acid &amp; Esters</option>
+              </select>
+            </div>
+            <div class="flex items-end">
+              <p class="text-xs text-slate-500">
+                Select the radio button next to the <strong>correct answer</strong> below.
+              </p>
+            </div>
+          </div>
+
+          <div>
+            <label for="inpPrompt" class="block text-xs font-bold text-slate-700 mb-1">Question Prompt</label>
+            <textarea id="inpPrompt" rows="3" required placeholder="Type your question stem here..."
+              class="w-full rounded-xl border border-slate-300 p-3 text-sm text-slate-900 focus:ring-2 focus:ring-brand-600 focus:outline-none"></textarea>
+          </div>
+
+          <!-- 4 Options -->
+          <div class="space-y-2.5">
+            <label class="block text-xs font-bold text-slate-700">Answer Choices (Mark Correct Answer)</label>
+
+            <div class="flex items-center gap-2.5">
+              <input type="radio" name="correctOpt" value="0" checked class="w-4 h-4 accent-emerald-600 cursor-pointer" />
+              <span class="w-6 text-xs font-extrabold text-slate-600">A.</span>
+              <input type="text" id="inpOpt0" required placeholder="Option A text"
+                class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+
+            <div class="flex items-center gap-2.5">
+              <input type="radio" name="correctOpt" value="1" class="w-4 h-4 accent-emerald-600 cursor-pointer" />
+              <span class="w-6 text-xs font-extrabold text-slate-600">B.</span>
+              <input type="text" id="inpOpt1" required placeholder="Option B text"
+                class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+
+            <div class="flex items-center gap-2.5">
+              <input type="radio" name="correctOpt" value="2" class="w-4 h-4 accent-emerald-600 cursor-pointer" />
+              <span class="w-6 text-xs font-extrabold text-slate-600">C.</span>
+              <input type="text" id="inpOpt2" required placeholder="Option C text"
+                class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+
+            <div class="flex items-center gap-2.5">
+              <input type="radio" name="correctOpt" value="3" class="w-4 h-4 accent-emerald-600 cursor-pointer" />
+              <span class="w-6 text-xs font-extrabold text-slate-600">D.</span>
+              <input type="text" id="inpOpt3" required placeholder="Option D text"
+                class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+          </div>
+
+          <div>
+            <label for="inpRationale" class="block text-xs font-bold text-slate-700 mb-1">Rationale / Explanation</label>
+            <textarea id="inpRationale" rows="2" placeholder="Explain why the correct answer is right..."
+              class="w-full rounded-xl border border-slate-300 p-3 text-sm text-slate-900 focus:ring-2 focus:ring-brand-600 focus:outline-none"></textarea>
+          </div>
+
+          <div class="flex items-center justify-end gap-2 pt-2">
+            <button type="submit" id="btnSaveQuestionForm"
+              class="px-5 py-2.5 rounded-xl text-sm font-extrabold bg-brand-900 hover:bg-brand-800 text-white shadow-sm transition">
+              Save Question to Bank
+            </button>
+          </div>
+        </form>
+
+        <!-- TAB 2: BROWSE & REPLACE EXISTING QUESTIONS -->
+        <div id="browseBankPane" class="hidden space-y-3">
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input type="text" id="bankSearchInput" placeholder="Search lab questions by keyword (e.g., Lucas, Tollens, burette, Tirrill, ferric acetate)..."
+              class="flex-1 rounded-xl border border-slate-300 px-3.5 py-2 text-sm" />
+            <select id="bankModFilter" class="rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs sm:text-sm font-semibold">
+              <option value="ALL">All Lab Topics</option>
+              <option value="1">Topic 1 (Apparatus)</option>
+              <option value="2">Topic 2 (Operations/Dilution)</option>
+              <option value="3">Topic 3 (Burners/Glass)</option>
+              <option value="4">Topic 4 (Observation/Density)</option>
+              <option value="5">Topic 5 (Exp. 5 Aqueous)</option>
+              <option value="6">Topic 6 (Exp. 6 Acids/Bases/Salts)</option>
+              <option value="7">Topic 7 (Exp. 7 Organic Comp.)</option>
+              <option value="8">Topic 8 (Exp. 8 Org vs Inorg)</option>
+              <option value="9">Topic 9 (Exp. 9 Hydroxyl/Carbonyl)</option>
+              <option value="10">Topic 10 (Exp. 10 Methanol/Ethanol)</option>
+              <option value="11">Topic 11 (Formaldehyde)</option>
+              <option value="12">Topic 12 (Acetic Acid &amp; Esters)</option>
+            </select>
+          </div>
+
+          <div id="bankListContainer" class="space-y-2 max-h-[52vh] overflow-y-auto pr-1">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- TAB 3: IMPORT / EXPORT / RESTORE -->
+        <div id="importExportPane" class="hidden space-y-5">
+          <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50 space-y-2.5">
+            <h4 class="text-sm font-extrabold text-slate-900">1. Export Current Lab Question Bank (JSON)</h4>
+            <p class="text-xs text-slate-600">Download your entire question bank (including any questions you added or replaced) so you can back it up or share it with classmates.</p>
+            <button type="button" id="btnExportJson"
+              class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-brand-900 hover:bg-brand-800 text-white transition">
+              Download Lab Question Bank (.json)
+            </button>
+          </div>
+
+          <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50 space-y-2.5">
+            <h4 class="text-sm font-extrabold text-slate-900">2. Import Questions from JSON</h4>
+            <p class="text-xs text-slate-600">Paste JSON array of questions (format: <code>[{"mod":1,"q":"...","opts":["A","B","C","D"],"ans":0,"rat":"..."}]</code>) or upload a <code>.json</code> file.</p>
+            <input type="file" id="importJsonFile" accept=".json,application/json" class="block text-xs text-slate-600" />
+            <textarea id="importJsonText" rows="4" placeholder='[{"mod": 1, "q": "Sample lab question?", "opts": ["Choice A", "Choice B", "Choice C", "Choice D"], "ans": 0, "rat": "Explanation"}]'
+              class="w-full rounded-xl border border-slate-300 bg-white p-2.5 text-xs font-mono"></textarea>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="btnImportAppend"
+                class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition">
+                + Append to Current Bank
+              </button>
+              <button type="button" id="btnImportReplaceAll"
+                class="px-4 py-2 rounded-xl text-xs font-bold bg-amber-600 hover:bg-amber-700 text-white transition">
+                ⇄ Replace Entire Bank
+              </button>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl border border-rose-200 bg-rose-50/70 space-y-2.5">
+            <h4 class="text-sm font-extrabold text-rose-900">3. Restore Original Built-In 144 Lab Questions</h4>
+            <p class="text-xs text-rose-800">Reverts any edits, deletions, or custom additions back to the original 144 INORG_Lab reviewer questions.</p>
+            <button type="button" id="btnRestoreDefaultBank"
+              class="px-4 py-2 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white transition">
+              Restore Default 144-Item Lab Bank
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Banner -->
+  <div id="toastBanner" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-bold shadow-lg">
+    Action completed
+  </div>
+
+  <!-- Custom Confirm Modal -->
+  <div id="confirmBanner" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 space-y-4">
+      <h3 id="confirmTitle" class="text-lg font-extrabold text-slate-900">Confirm Action</h3>
+      <p id="confirmMessage" class="text-sm text-slate-600 leading-relaxed">Are you sure?</p>
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button id="confirmCancel" type="button"
+          class="px-4 py-2 rounded-xl text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+          Cancel
+        </button>
+        <button id="confirmProceed" type="button"
+          class="px-4 py-2 rounded-xl text-sm font-bold bg-rose-600 hover:bg-rose-700 text-white transition">
+          Confirm
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="max-w-6xl w-full mx-auto px-4 py-4 text-center text-xs text-slate-400">
+    INORG &amp; ORG CHEM LAB Question Bank &amp; Exam Simulator · Offline-First PWA · Tap <strong class="text-slate-600">Share → Add to Home Screen</strong> on iOS Safari.
+  </footer>
+
+  <script>
+    // =========================================================================
+    // MODULE / TOPIC DEFINITIONS (ALL 12 LABORATORY FILES IN INORG_Lab)
+    // =========================================================================
+    const MODULES = {
+      1: "Topic 1 · Common Laboratory Apparatus & Uses",
+      2: "Topic 2 · Common Lab Operations & Dilution (N1V1=N2V2)",
+      3: "Topic 3 · Bunsen, Tirrill, Meker & Blast Burners / Glass",
+      4: "Topic 4 · Chemistry by Observation, Volume & Density",
+      5: "Topic 5 · Exp. 5 – Chemical Reactions in Aqueous Solutions",
+      6: "Topic 6 · Exp. 6 – Acids, Bases, Indicators, Salts & Electrolytes",
+      7: "Topic 7 · Exp. 7 – Composition of Organic Compounds",
+      8: "Topic 8 · Exp. 8 – Differentiating Organic vs. Inorganic",
+      9: "Topic 9 · Exp. 9 – Hydroxyl & Carbonyl Classification Tests",
+      10: "Topic 10 · Exp. 10 – Methanol & Ethanol Properties/Reactions",
+      11: "Topic 11 · Properties & Reactions of Formaldehyde",
+      12: "Topic 12 · Exp. 11 – Acetic Acid & Esters"
+    };
+
+    // =========================================================================
+    // DEFAULT 144-ITEM INORG_Lab QUESTION BANK (12 QUESTIONS PER TOPIC)
+    // =========================================================================
+    const DEFAULT_QUESTIONS = [
+  {
+    "id": 1,
+    "mod": 1,
+    "q": "Which laboratory glassware is specifically designed for precise liquid measurements and the preparation of standard solutions?",
+    "opts": [
+      "Volumetric flask",
+      "Beaker with approximate graduations",
+      "Erlenmeyer (conical) flask",
+      "Florence flask"
+    ],
+    "ans": 0,
+    "rat": "A volumetric flask is calibrated to contain an exact volume at a single etched mark on its narrow neck, making it ideal for standard solutions."
+  },
+  {
+    "id": 2,
+    "mod": 1,
+    "q": "Which apparatus is used to dispense small, exact volumes of liquid (aliquots) or gas with high accuracy during titrations?",
+    "opts": [
+      "Burette",
+      "Wash bottle",
+      "Test tube",
+      "Evaporating dish"
+    ],
+    "ans": 0,
+    "rat": "A burette features fine graduations and a stopcock at the bottom to dispense precise aliquots of titrant."
+  },
+  {
+    "id": 3,
+    "mod": 1,
+    "q": "Which porcelain apparatus is used to store and heat small quantities of chemical substances at very high temperatures, and is typically supported over a Bunsen burner by a clay triangle?",
+    "opts": [
+      "Crucible with cover",
+      "Evaporating dish",
+      "Watch glass",
+      "Mortar and pestle"
+    ],
+    "ans": 0,
+    "rat": "Porcelain crucibles withstand extreme heat and sit inside a clay (pipe-stem) triangle on an iron ring or tripod."
+  },
+  {
+    "id": 4,
+    "mod": 1,
+    "q": "What is the primary function of an Evaporating Dish versus a Watch Glass?",
+    "opts": [
+      "Evaporating dish evaporates liquids/solutions to recover dissolved solid residues; Watch glass holds solids, heats small samples, and acts as a beaker lid",
+      "Evaporating dish measures exact 0.01 mL aliquots; Watch glass grinds crystals into powder",
+      "Evaporating dish separates immiscible liquids; Watch glass cuts glass tubing",
+      "Evaporating dish incubates samples at 37 °C; Watch glass stores concentrated acids"
+    ],
+    "ans": 0,
+    "rat": "Porcelain evaporating dishes recover dissolved solids by heating solutions to dryness, while shallow concave watch glasses hold samples or cover beakers."
+  },
+  {
+    "id": 5,
+    "mod": 1,
+    "q": "Which conical glassware is specifically shaped with a narrow neck to allow swirling and heating of chemicals without spilling out the contents?",
+    "opts": [
+      "Erlenmeyer flask (conical flask)",
+      "Graduated cylinder",
+      "Separatory funnel",
+      "Beaker"
+    ],
+    "ans": 0,
+    "rat": "The sloped sides and narrow neck of an Erlenmeyer (conical) flask prevent splashing during swirling and boiling."
+  },
+  {
+    "id": 6,
+    "mod": 1,
+    "q": "Which apparatus is equipped with a stopcock at the bottom of a pear-shaped body and is used to separate two immiscible liquids (such as ether and water)?",
+    "opts": [
+      "Separatory funnel",
+      "Plain glass funnel",
+      "Volumetric flask",
+      "Florence flask"
+    ],
+    "ans": 0,
+    "rat": "A separatory funnel allows denser immiscible liquid layers to be drained cleanly through the bottom stopcock."
+  },
+  {
+    "id": 7,
+    "mod": 1,
+    "q": "What is the purpose of a 'Fish tail' (also known as a wing top) placed on the nozzle of a Bunsen burner?",
+    "opts": [
+      "To spread the flame out over a wider area so glass tubing can be heated and bent uniformly",
+      "To concentrate the flame into a pinpoint for cutting steel rods",
+      "To filter out solid precipitates from a boiling beaker",
+      "To measure the exact temperature of the burner flame"
+    ],
+    "ans": 0,
+    "rat": "A wing top (fish tail) flattens the Bunsen flame into a broad fan, heating a longer section of glass tubing evenly for smooth bending."
+  },
+  {
+    "id": 8,
+    "mod": 1,
+    "q": "Which tool is used primarily to scratch and cut glass rods or glass tubing in the laboratory?",
+    "opts": [
+      "Triangular file",
+      "Spatula",
+      "Test tube brush",
+      "Forceps"
+    ],
+    "ans": 0,
+    "rat": "A sharp triangular file scores a single scratch across glass tubing so it can be snapped cleanly before fire polishing."
+  },
+  {
+    "id": 9,
+    "mod": 1,
+    "q": "What is the difference between Tongs and Forceps in laboratory handling?",
+    "opts": [
+      "Tongs grasp and lift hot vessels (beakers, crucibles) and harmful apparatus; Forceps pick up small solid items like broken chemical chunks",
+      "Tongs measure liquid volume; Forceps stir aqueous solutions",
+      "Tongs are made of filter paper; Forceps are used to incubate samples",
+      "They are identical instruments with no difference in use"
+    ],
+    "ans": 0,
+    "rat": "Crucible/beaker tongs have curved jaws for hot vessels, while fine-tipped forceps handle small solid pieces."
+  },
+  {
+    "id": 10,
+    "mod": 1,
+    "q": "Which two apparatuses work together when heating a beaker over a Bunsen burner to support the vessel and distribute heat evenly?",
+    "opts": [
+      "Iron ring (or tripod) and Wire gauze",
+      "Clay triangle and Triangular file",
+      "Test tube rack and Test tube holder",
+      "Aspirator bulb and Wash bottle"
+    ],
+    "ans": 0,
+    "rat": "Wire gauze rests on an iron ring or tripod to support flat-bottomed beakers/flasks and diffuse direct flame heat."
+  },
+  {
+    "id": 11,
+    "mod": 1,
+    "q": "Which equipment is used to incubate laboratory samples in water at a constant controlled temperature over an extended period of time?",
+    "opts": [
+      "Water bath",
+      "Analytical balance",
+      "Florence flask",
+      "Reagent bottle"
+    ],
+    "ans": 0,
+    "rat": "A thermostatically controlled water bath maintains uniform incubation temperatures (e.g., 37 °C) over long durations."
+  },
+  {
+    "id": 12,
+    "mod": 1,
+    "q": "What is the function of a Dropper (Pasteur pipette) compared to a Graduated Cylinder?",
+    "opts": [
+      "Dropper delivers liquids dropwise (one drop at a time); Graduated cylinder measures liquid volumes more accurately than beakers or flasks",
+      "Dropper measures mass to 0.0001 g; Graduated cylinder heats solids to 1200 °C",
+      "Dropper stores corrosive acids; Graduated cylinder grinds powders",
+      "Dropper rinses glassware; Graduated cylinder holds hot test tubes"
+    ],
+    "ans": 0,
+    "rat": "Droppers/Pasteur pipettes dispense reagents drop-by-drop, while graduated cylinders provide reliable volumetric measurements."
+  },
+  {
+    "id": 13,
+    "mod": 2,
+    "q": "When transferring a liquid from a beaker into another container, how should a glass stirring rod be used?",
+    "opts": [
+      "Hold the glass rod against the lip (spout) of the pouring container to guide the liquid flow and prevent spilling down the sides",
+      "Stir the receiving container vigorously while pouring from 30 cm above",
+      "Place the glass rod inside the reagent stock bottle before pouring",
+      "Use the glass rod to stopper the volumetric flask"
+    ],
+    "ans": 0,
+    "rat": "Guiding liquid down a glass stirring rod held against the beaker lip breaks surface tension and prevents liquid from running down the outside glass."
+  },
+  {
+    "id": 14,
+    "mod": 2,
+    "q": "Which pipetting practice is strictly prohibited and constitutes a major laboratory safety violation?",
+    "opts": [
+      "Pipetting by mouth instead of using a rubber dropper bulb or aspirator",
+      "Squeezing the dropper bulb before placing the tip into the liquid",
+      "Returning the stopper to the reagent bottle immediately after use",
+      "Avoiding touching the receiving vessel walls with a reagent bottle dropper"
+    ],
+    "ans": 0,
+    "rat": "Never pipette by mouth; always use a bulb/aspirator, and never insert your own pipette directly into a stock reagent bottle."
+  },
+  {
+    "id": 15,
+    "mod": 2,
+    "q": "What is the proper procedure for handling solid chemicals and reagent bottle stoppers?",
+    "opts": [
+      "Use a clean, dry spatula (never your own dirty spatula), place flat-topped stoppers upside down on clean paper, and never weigh chemicals directly on the balance pan",
+      "Place chemicals directly onto the metal analytical balance pan and swap lids between bottles",
+      "Lay ground-glass stoppers on their sides on the wet benchtop",
+      "Tip the bottle completely upside down over a narrow test tube"
+    ],
+    "ans": 0,
+    "rat": "Using a watch glass/weighing paper protects the analytical balance pan, and keeping bottle lids clean and un-interchanged prevents reagent contamination."
+  },
+  {
+    "id": 16,
+    "mod": 2,
+    "q": "In Filtration, what are the distinct terms for (1) the clear liquid that passes through the filter paper, and (2) the solid trapped on the filter paper?",
+    "opts": [
+      "(1) Filtrate and (2) Residue (or precipitate if formed by chemical reaction)",
+      "(1) Supernatant and (2) Sublimate",
+      "(1) Residue and (2) Filtrate",
+      "(1) Distillate and (2) Aliquot"
+    ],
+    "ans": 0,
+    "rat": "The liquid passing through filter paper is the filtrate; the solid retained on the filter paper is the residue (precipitate)."
+  },
+  {
+    "id": 17,
+    "mod": 2,
+    "q": "When is Decantation preferred over Filtration, and how is it performed?",
+    "opts": [
+      "When the solid is heavy and settles readily; the clear supernatant liquid is carefully poured off along a glass rod without disturbing the settled sediment",
+      "When colloidal particles remain suspended indefinitely; the mixture is boiled to dryness",
+      "When separating two miscible liquids with identical boiling points",
+      "When the solid floats on top of concentrated sulfuric acid"
+    ],
+    "ans": 0,
+    "rat": "Decantation rapidly separates heavy settled solids by gently pouring off the supernatant liquid while leaving the sediment undisturbed."
+  },
+  {
+    "id": 18,
+    "mod": 2,
+    "q": "What is the correct, safe technique for heating a liquid inside a test tube over a Bunsen burner?",
+    "opts": [
+      "Hold with a test tube holder at about a 30° incline from horizontal, apply flame below the liquid surface, agitate side-to-side, and never point the open end at anyone",
+      "Hold vertically straight up in the hottest cone and point the mouth toward your lab partner",
+      "Hold the test tube with bare fingers and heat only the dry glass above the liquid level",
+      "Stopper the test tube tightly with a rubber cork before heating"
+    ],
+    "ans": 0,
+    "rat": "Inclining at ~30° and moving the tube gently through the flame prevents localized superheating ('bumping') and ejection of hot liquid."
+  },
+  {
+    "id": 19,
+    "mod": 2,
+    "q": "According to the Common Laboratory Operations reference table, what are the approximate Normalities (N) of concentrated HCl, H₂SO₄, and HNO₃?",
+    "opts": [
+      "HCl = 12 N (36%); H2SO4 = 36 N (96%); HNO3 = 16 N (70%)",
+      "HCl = 36 N (96%); H2SO4 = 12 N (36%); HNO3 = 15 N (28%)",
+      "HCl = 1 N; H2SO4 = 2 N; HNO3 = 3 N",
+      "HCl = 17 N (99.5%); H2SO4 = 15 N (28%); HNO3 = 12 N (36%)"
+    ],
+    "ans": 0,
+    "rat": "Standard concentrated laboratory stocks are ~12 N HCl (36%), ~36 N H2SO4 (96%), ~16 N HNO3 (70%), ~17 N HC2H3O2 (99.5%), and ~15 N NH4OH (28%)."
+  },
+  {
+    "id": 20,
+    "mod": 2,
+    "q": "A student adds 25 mL of a 0.05 N HCl stock solution into a 100 mL volumetric flask and dilutes to the mark with distilled water. What is the final normality (N₂) and how much water was needed?",
+    "opts": [
+      "N2 = 0.0125 N; V(water needed) = 75 mL",
+      "N2 = 0.20 N; V(water needed) = 125 mL",
+      "N2 = 0.025 N; V(water needed) = 100 mL",
+      "N2 = 0.005 N; V(water needed) = 25 mL"
+    ],
+    "ans": 0,
+    "rat": "N2 = (N1 × V1) / V2 = (0.05 N × 25 mL) / 100 mL = 0.0125 N. Water needed = V2 − V1 = 100 mL − 25 mL = 75 mL."
+  },
+  {
+    "id": 21,
+    "mod": 2,
+    "q": "Calculate the volume (V₁) in mL of a 0.50 M NaCl stock solution needed to prepare 100 mL of a diluted 0.03 M NaCl solution:",
+    "opts": [
+      "6.0 mL",
+      "16.7 mL",
+      "3.0 mL",
+      "60.0 mL"
+    ],
+    "ans": 0,
+    "rat": "Using M1V1 = M2V2: V1 = (0.03 M × 100 mL) / 0.50 M = 3.0 / 0.50 = 6.0 mL."
+  },
+  {
+    "id": 22,
+    "mod": 2,
+    "q": "How many mL of 10 M NaOH stock solution are required to prepare 250 mL of 0.5 M NaOH?",
+    "opts": [
+      "12.5 mL",
+      "25.0 mL",
+      "5.0 mL",
+      "50.0 mL"
+    ],
+    "ans": 0,
+    "rat": "V1 = (M2 × V2) / M1 = (0.5 M × 250 mL) / 10 M = 125 / 10 = 12.5 mL."
+  },
+  {
+    "id": 23,
+    "mod": 2,
+    "q": "How much distilled water must be added to prepare 1 L (1,000 mL) of 0.1 M HCl from a 2 M HCl stock solution?",
+    "opts": [
+      "950 mL (or 0.95 L) of water, added to 50 mL of 2 M HCl",
+      "50 mL of water, added to 950 mL of 2 M HCl",
+      "900 mL of water, added to 100 mL of 2 M HCl",
+      "1,000 mL of water, added to 20 mL of 2 M HCl"
+    ],
+    "ans": 0,
+    "rat": "V1 = (0.1 M × 1,000 mL) / 2 M = 50 mL of stock HCl. Water needed = V2 − V1 = 1,000 mL − 50 mL = 950 mL (0.95 L)."
+  },
+  {
+    "id": 24,
+    "mod": 2,
+    "q": "What is considered the 'universal solvent' in preparing standard aqueous chemical solutions, and how is a saturated solution prepared?",
+    "opts": [
+      "Water (distilled water); a saturated solution is made by adding solid solute with stirring until no more dissolves",
+      "Diethyl ether; a saturated solution is made by adding 1 drop of solute to 10 L of ether",
+      "Concentrated H2SO4; a saturated solution is made by boiling away all solvent",
+      "Chloroform; a saturated solution is made by freezing the mixture"
+    ],
+    "ans": 0,
+    "rat": "Distilled water is the universal solvent in solution preparation; saturation occurs when excess undissolved solute remains after thorough stirring."
+  },
+  {
+    "id": 25,
+    "mod": 3,
+    "q": "Who invented the classic laboratory Bunsen burner, and what does it produce?",
+    "opts": [
+      "Robert Bunsen; it produces a single open gas flame by mixing fuel gas with air for heating, sterilization, and combustion",
+      "Antoine Lavoisier; it produces an electric arc for melting platinum",
+      "Dmitri Mendeleev; it produces an ultraviolet beam for spectroscopy",
+      "Louis Pasteur; it produces pressurized steam for autoclaving"
+    ],
+    "ans": 0,
+    "rat": "Robert Bunsen designed the burner that premixes fuel gas with air in a vertical barrel to yield a hot, clean open flame."
+  },
+  {
+    "id": 26,
+    "mod": 3,
+    "q": "How does a TIRRILL burner improve upon a standard Bunsen burner, and what is its typical operating temperature range?",
+    "opts": [
+      "Both the gas supply (via needle valve) and air supply can be systematically controlled; operates around 1050–1159 °C",
+      "It uses compressed oxygen tanks to reach 3000 °C",
+      "It has no air vents and produces only a cool smoky yellow flame",
+      "It has a wide mesh grid on top for multiple flames at 2500 °C"
+    ],
+    "ans": 0,
+    "rat": "A Tirrill burner adds a needle-valve gas flow control at the base alongside the air vent to fine-tune flame height and temperature (1050–1159 °C)."
+  },
+  {
+    "id": 27,
+    "mod": 3,
+    "q": "Which laboratory burner features a wider barrel topped with a perforated plate mesh that splits the flame into an array of smaller flames with a common envelope, prevents flashback, and reaches 1110–1250 °C?",
+    "opts": [
+      "Meker burner (Meker-Fisher burner)",
+      "Alcohol spirit lamp",
+      "Standard Tirrill burner",
+      "Water bath heater"
+    ],
+    "ans": 0,
+    "rat": "The Meker-Fisher burner's mesh top produces uniform, intense, complete-combustion flames (1110–1250 °C) used for precipitate ignition and fusion."
+  },
+  {
+    "id": 28,
+    "mod": 3,
+    "q": "Which type of burner requires a supply of COMPRESSED AIR for operation and is primarily used for glassblowing?",
+    "opts": [
+      "Blast burner",
+      "Tirrill burner",
+      "Bunsen burner with closed air holes",
+      "Meker burner"
+    ],
+    "ans": 0,
+    "rat": "A blast burner injects compressed air (or oxygen) with fuel gas to generate the high-intensity heat needed for glassblowing."
+  },
+  {
+    "id": 29,
+    "mod": 3,
+    "q": "Identify the five main parts labeled on a Tirrill burner from bottom/inlet to top:",
+    "opts": [
+      "Base, gas inlet, gas flow control (needle valve), air vent, and barrel",
+      "Stopcock, bulb, meniscus mark, neck, and spout",
+      "Mesh plate, tripod leg, clay pipe, clamp, and ring",
+      "Pan, draft shield, tare button, level bubble, and cord"
+    ],
+    "ans": 0,
+    "rat": "A Tirrill burner comprises the heavy base, gas inlet side-arm, bottom gas flow control screw, adjustable air vent, and vertical mixing barrel."
+  },
+  {
+    "id": 30,
+    "mod": 3,
+    "q": "How do a Luminous flame and a Non-luminous flame differ in air supply, color, soot production, and temperature?",
+    "opts": [
+      "Luminous: air holes closed, incomplete combustion, bright yellow/orange, sooty and cooler; Non-luminous: air holes open, complete combustion, blue flame, clean and much hotter",
+      "Luminous: air holes wide open, blue and hottest; Non-luminous: air holes closed, smoky yellow and coolest",
+      "Both flames have identical temperature and produce heavy black soot",
+      "Luminous flames require compressed oxygen; Non-luminous flames burn without gas"
+    ],
+    "ans": 0,
+    "rat": "Opening the air holes allows complete combustion of fuel gas, turning the cool, sooty yellow luminous flame into a hot, clean blue non-luminous flame."
+  },
+  {
+    "id": 31,
+    "mod": 3,
+    "q": "When lighting a Bunsen burner safely, in what position should the air holes (collar) be BEFORE you ignite the gas?",
+    "opts": [
+      "Closed (so the gas lights easily into a visible yellow safety flame without striking back)",
+      "Wide open to maximum capacity",
+      "Removed completely from the barrel",
+      "Covered tightly with a wet paper towel"
+    ],
+    "ans": 0,
+    "rat": "Always close the air holes before lighting; once lit, rotate the collar to admit air and obtain the desired blue non-luminous flame."
+  },
+  {
+    "id": 32,
+    "mod": 3,
+    "q": "How is a standard laboratory gas tap designed to prevent accidental opening, and what is the proper ignition sequence?",
+    "opts": [
+      "Push down first then turn the tap; light the match BEFORE or immediately as you open the gas tap and bring the match to the top of the barrel",
+      "Pull up on the tap and leave gas running for 2 minutes before striking a match",
+      "Turn the tap open while leaning directly over the barrel",
+      "Ignite the gas at the rubber tubing connection"
+    ],
+    "ans": 0,
+    "rat": "Laboratory gas valves require pushing down before turning; having the lit match ready at the barrel edge prevents unburned gas buildup."
+  },
+  {
+    "id": 33,
+    "mod": 3,
+    "q": "Which pre-lighting safety check is mandatory when operating a Bunsen burner?",
+    "opts": [
+      "Wear lab gown and goggles, tie back long hair, keep books/papers away from the flame, and place the setup away from the table edge",
+      "Place open flammable solvents right beside the burner base",
+      "Leave the lit burner unattended while gathering reagents",
+      "Use a Bunsen burner to directly heat volatile diethyl ether"
+    ],
+    "ans": 0,
+    "rat": "Securing loose hair/clothing, clearing combustibles, wearing eye protection, and keeping burners away from bench edges prevent fire and burn injuries."
+  },
+  {
+    "id": 34,
+    "mod": 3,
+    "q": "In Glass Manipulation, what is 'fire polishing' and why is it performed immediately after cutting glass tubing?",
+    "opts": [
+      "Rotating the freshly cut glass end in a hot flame until the glass softens slightly, eliminating razor-sharp edges so they do not cut hands or tear rubber stoppers",
+      "Plunging red-hot glass into ice water to shatter it into uniform beads",
+      "Coating glass tubing with paraffin wax to make it conductive",
+      "Bending glass at a 90° angle without heating it"
+    ],
+    "ans": 0,
+    "rat": "Fire polishing melts microscopic jagged edges of freshly cut glass into a smooth, rounded rim."
+  },
+  {
+    "id": 35,
+    "mod": 3,
+    "q": "Which burner is specifically used for igniting precipitates in gravimetric crucibles and high-temperature fusion reactions (1110–1250 °C)?",
+    "opts": [
+      "Meker-Fisher burner",
+      "Candle flame",
+      "Alcohol lamp",
+      "Luminous Bunsen flame with closed air ports"
+    ],
+    "ans": 0,
+    "rat": "The Meker-Fisher burner reaches 1110–1250 °C with uniform heat distribution ideal for crucible ignition."
+  },
+  {
+    "id": 36,
+    "mod": 3,
+    "q": "Why should freshly fire-polished or bent glass tubing never be placed directly onto a cold benchtop or picked up right away?",
+    "opts": [
+      "Hot glass looks identical to cold glass and can cause severe burns or crack from thermal shock; rest it on a heat-resistant wire gauze/pad to cool",
+      "Hot glass dissolves in air if left on a wire gauze",
+      "Hot glass becomes magnetic until cooled in concentrated HCl",
+      "Cooling slowly turns glass into opaque plastic"
+    ],
+    "ans": 0,
+    "rat": "Hot glass retains heat without changing color; resting it on wire gauze prevents burns and thermal stress fractures."
+  },
+  {
+    "id": 37,
+    "mod": 4,
+    "q": "In experimental chemistry, how does an 'Observation' differ from an 'Inference'?",
+    "opts": [
+      "Observation is direct data gathered using the senses or instruments; Inference is a logical explanation/interpretation drawn from observations and prior knowledge",
+      "Observation is a theoretical guess; Inference is a raw ruler reading",
+      "Observation uses numbers only; Inference uses colors only",
+      "They are completely synonymous"
+    ],
+    "ans": 0,
+    "rat": "Observations record what happens directly (e.g., 'blue crystals turned white'), while inferences explain why (e.g., 'water of hydration was lost')."
+  },
+  {
+    "id": 38,
+    "mod": 4,
+    "q": "Classify these two lab statements: (1) 'Ethanol is a colorless, watery liquid' and (2) 'The mass of the magnesium ribbon is 0.45 g':",
+    "opts": [
+      "(1) Qualitative observation; (2) Quantitative observation",
+      "(1) Quantitative observation; (2) Qualitative observation",
+      "Both are chemical inferences",
+      "Both are quantitative measurements"
+    ],
+    "ans": 0,
+    "rat": "Qualitative observations describe non-numerical sensory qualities; quantitative observations yield objective numerical measurements."
+  },
+  {
+    "id": 39,
+    "mod": 4,
+    "q": "Which geometric formulas correctly compute the volume of regular solids: (1) Cube, (2) Rectangular block, and (3) Right circular cylinder?",
+    "opts": [
+      "(1) V = s³; (2) V = L × W × H; (3) V = π r² h",
+      "(1) V = 3s; (2) V = L + W + H; (3) V = 2π r h",
+      "(1) V = s²; (2) V = L × W; (3) V = π d h",
+      "(1) V = 4/3 π s³; (2) V = L × H; (3) V = r² / h"
+    ],
+    "ans": 0,
+    "rat": "Regular solid volumes are s³ (cube), L×W×H (rectangular prism), and πr²h (cylinder)."
+  },
+  {
+    "id": 40,
+    "mod": 4,
+    "q": "How is the volume of an irregular insoluble solid (such as a metal piece) determined using a graduated cylinder?",
+    "opts": [
+      "By water displacement: Volume of object = Final water volume (with submerged solid) − Initial water volume (without solid)",
+      "By multiplying its maximum length by the cylinder diameter",
+      "By dividing the water temperature by the solid's mass",
+      "By weighing the empty graduated cylinder before and after drying"
+    ],
+    "ans": 0,
+    "rat": "A submerged insoluble solid displaces a volume of water equal to its own volume (V_final − V_initial)."
+  },
+  {
+    "id": 41,
+    "mod": 4,
+    "q": "A liquid sample has a mass of 4.51 g and occupies a volume of 5.00 mL. Calculate its experimental density and identify it from the Prelim Topic 5 theoretical density table (Mg = 1.738, CuSO4·5H2O = 2.28, Ethanol = 0.789, Ethyl acetate = 0.902 g/mL):",
+    "opts": [
+      "0.902 g/mL → Ethyl acetate",
+      "0.789 g/mL → Ethanol",
+      "1.738 g/mL → Magnesium",
+      "2.28 g/mL → Copper(II) sulfate pentahydrate"
+    ],
+    "ans": 0,
+    "rat": "Density = mass / volume = 4.51 g / 5.00 mL = 0.902 g/mL, matching ethyl acetate."
+  },
+  {
+    "id": 42,
+    "mod": 4,
+    "q": "Why do students calculate Percent Error in experimental density determinations?",
+    "opts": [
+      "To evaluate the accuracy of experimental measurements relative to accepted theoretical values and detect procedural errors",
+      "To convert grams per milliliter into degrees Celsius",
+      "To balance chemical equations automatically",
+      "To prove that density is an extensive property"
+    ],
+    "ans": 0,
+    "rat": "Percent error quantifies how closely an experimental result matches the accepted theoretical standard."
+  },
+  {
+    "id": 43,
+    "mod": 4,
+    "q": "What is observed when a Magnesium (Mg) strip is heated in a flame, and what happens when the resulting white ash is dissolved in water and tested with red litmus paper?",
+    "opts": [
+      "Burns with a blinding bright white light forming white ash (MgO); dissolved ash turns red litmus paper BLUE (basic metal oxide)",
+      "Melts into a purple liquid without light; turns blue litmus paper red (strong acid)",
+      "Sublimes into green gas; leaves litmus paper unchanged",
+      "Does not burn or react under any flame"
+    ],
+    "ans": 0,
+    "rat": "2Mg + O2 → 2MgO (white ash); MgO reacts with water to form basic Mg(OH)2, turning red litmus blue."
+  },
+  {
+    "id": 44,
+    "mod": 4,
+    "q": "When blue crystalline Copper(II) sulfate pentahydrate (CuSO₄·5H₂O) is heated in a test tube, the crystals turn into a white powder and steam condenses near the mouth. What happens when pink cobalt chloride paper touches this condensate?",
+    "opts": [
+      "Pink cobalt chloride paper turns BLUE, confirming the evolution of water vapor (loss of water of hydration forming anhydrous CuSO4)",
+      "Cobalt chloride paper catches fire and explodes",
+      "Cobalt chloride paper turns bright neon green, indicating chlorine gas",
+      "No change occurs because CuSO4·5H2O contains no water"
+    ],
+    "ans": 0,
+    "rat": "As documented in the Prelim Topic 5 post-lab answer key, heating releases water of hydration from CuSO4·5H2O and changes cobalt chloride indicator paper."
+  },
+  {
+    "id": 45,
+    "mod": 4,
+    "q": "Compare the flame and residue observations when Ethanol and Ethyl Acetate are subjected to the flammability test:",
+    "opts": [
+      "Ethanol burns cleanly with a faint blue flame and no visible residue; Ethyl acetate burns with a yellowish flame and leaves a strong pungent odor",
+      "Neither ethanol nor ethyl acetate is flammable",
+      "Ethanol leaves heavy black charcoal; Ethyl acetate produces bright white magnesium ash",
+      "Both burn with a green copper flame"
+    ],
+    "ans": 0,
+    "rat": "Both are flammable organic liquids: ethanol burns with a faint blue flame (no residue), while ethyl acetate burns with a more luminous yellowish flame."
+  },
+  {
+    "id": 46,
+    "mod": 4,
+    "q": "Which four signs observed during the heating experiments serve as evidence that a CHEMICAL change occurred?",
+    "opts": [
+      "Color change (blue CuSO4 to white), gas/steam evolution, formation of a new substance (white MgO ash), and flammability/combustion",
+      "Change in beaker size, ruler graduations, mass balance zeroing, and room temperature",
+      "Pouring liquid from a beaker into a cylinder",
+      "Measuring length with a meter stick"
+    ],
+    "ans": 0,
+    "rat": "Color change, gas evolution, precipitate/ash formation, and combustion are classic experimental indicators of chemical reactions."
+  },
+  {
+    "id": 47,
+    "mod": 4,
+    "q": "From the Prelim Topic 5 physical appearance table, how do Magnesium, CuSO₄·5H₂O, Ethanol, and Ethyl Acetate behave in water?",
+    "opts": [
+      "Magnesium is insoluble; CuSO4·5H2O is soluble (blue solution); Ethanol is completely miscible; Ethyl acetate is slightly miscible",
+      "All four are completely insoluble solids",
+      "Magnesium is miscible; Ethanol is an insoluble white powder",
+      "CuSO4·5H2O is a colorless oily liquid"
+    ],
+    "ans": 0,
+    "rat": "Metallic Mg is insoluble in water, ionic CuSO4·5H2O dissolves, polar H-bonding ethanol is fully miscible, and ethyl acetate is only slightly miscible."
+  },
+  {
+    "id": 48,
+    "mod": 4,
+    "q": "Which of the following is a CHEMICAL property observed in Prelim Topic 5 rather than a physical property?",
+    "opts": [
+      "Flammability of ethanol and ethyl acetate",
+      "Silver-gray color of magnesium ribbon",
+      "Density of cooking oil (0.789 g/mL)",
+      "Crystalline coarse texture of copper sulfate"
+    ],
+    "ans": 0,
+    "rat": "Flammability describes chemical reactivity with oxygen to form new products (CO2 and H2O), whereas color, texture, and density are physical properties."
+  },
+  {
+    "id": 49,
+    "mod": 5,
+    "q": "When equal molar amounts of aqueous HCl and NaOH are mixed and then evaporated to dryness, what is observed before and after evaporation?",
+    "opts": [
+      "Before evaporation: colorless neutral solution (pH ~7, no precipitate); After evaporation: water is removed, leaving a white crystalline residue of NaCl",
+      "Before evaporation: bright purple precipitate; After evaporation: brown MnO2 sludge",
+      "Before evaporation: brisk CO2 bubbles; After evaporation: pure liquid HCl",
+      "Before evaporation: blue solution; After evaporation: red litmus ash"
+    ],
+    "ans": 0,
+    "rat": "HCl + NaOH → NaCl(aq) + H2O(l). Evaporating off the water leaves solid white crystalline sodium chloride (NaCl)."
+  },
+  {
+    "id": 50,
+    "mod": 5,
+    "q": "What is the NET IONIC equation for the aqueous neutralization of HCl(aq) with NaOH(aq)?",
+    "opts": [
+      "H⁺(aq) + OH⁻(aq) → H2O(l)",
+      "Na⁺(aq) + Cl⁻(aq) → NaCl(s)",
+      "HCl(aq) + NaOH(aq) → NaCl(aq) + H2O(l)",
+      "H⁺(aq) + Cl⁻(aq) → HCl(g)"
+    ],
+    "ans": 0,
+    "rat": "Na⁺ and Cl⁻ are spectator ions; canceling them leaves H⁺(aq) + OH⁻(aq) → H2O(l)."
+  },
+  {
+    "id": 51,
+    "mod": 5,
+    "q": "What happens when aqueous Calcium chloride (CaCl₂) is mixed with Sodium carbonate (Na₂CO₃)?",
+    "opts": [
+      "A white precipitate of calcium carbonate (CaCO3) forms: CaCl2 + Na2CO3 → CaCO3(s) + 2NaCl(aq)",
+      "A deep purple solution forms with no solid",
+      "The test tube freezes solid immediately",
+      "A bright silver mirror coats the glass"
+    ],
+    "ans": 0,
+    "rat": "Double displacement produces insoluble white calcium carbonate (CaCO3) precipitate."
+  },
+  {
+    "id": 52,
+    "mod": 5,
+    "q": "Compare what happens when (1) HCl is added versus (2) NaOH is added to the white CaCO₃ precipitate formed from CaCl₂ + Na₂CO₃:",
+    "opts": [
+      "(1) With HCl: CaCO3 dissolves with brisk effervescence (bubbling) due to CO2 gas release; (2) With NaOH: the white CaCO3 precipitate remains unchanged",
+      "(1) With HCl: precipitate turns dark purple; (2) With NaOH: precipitate dissolves with H2 gas",
+      "Both HCl and NaOH dissolve CaCO3 immediately",
+      "Neither HCl nor NaOH causes any change"
+    ],
+    "ans": 0,
+    "rat": "CaCO3(s) + 2HCl(aq) → CaCl2 + H2O + CO2(g) causes fizzing and dissolution; NaOH does not react with basic/insoluble CaCO3."
+  },
+  {
+    "id": 53,
+    "mod": 5,
+    "q": "In Part C of Experiment 5, what color changes are observed when deep purple KMnO₄ is mixed with glucose (C₆H₁₂O₆) in alkaline NaOH solution?",
+    "opts": [
+      "The deep purple color of MnO4⁻ gradually changes to brownish (MnO2 precipitate) and eventually to a pale yellow or colorless solution",
+      "The colorless glucose turns deep royal purple permanently",
+      "A bright blue precipitate forms and settles",
+      "A green flame erupts from the beaker"
+    ],
+    "ans": 0,
+    "rat": "Permanganate (MnO4⁻, purple) is reduced by glucose in basic medium to brown MnO2 precipitate (and further to pale/colorless species)."
+  },
+  {
+    "id": 54,
+    "mod": 5,
+    "q": "In the redox reaction between KMnO₄, glucose (C₆H₁₂O₆), and NaOH, which species is the OXIDIZING agent and which is the REDUCING agent?",
+    "opts": [
+      "KMnO4 is the oxidizing agent (accepts electrons, reduced to MnO2); Glucose (C6H12O6) is the reducing agent (donates electrons, oxidized to gluconate C6H11O7⁻)",
+      "Glucose is the oxidizing agent; KMnO4 is the reducing agent",
+      "NaOH is the oxidizing agent; Water is the reducing agent",
+      "Na⁺ is both the oxidizing and reducing agent"
+    ],
+    "ans": 0,
+    "rat": "Mn in MnO4⁻ decreases in oxidation state from +7 to +4 (reduced = oxidizing agent), while glucose is oxidized to gluconate (reducing agent)."
+  },
+  {
+    "id": 55,
+    "mod": 5,
+    "q": "What is the specific role of NaOH in the KMnO₄ + glucose reaction?",
+    "opts": [
+      "It provides the alkaline (OH⁻) environment needed for the redox reaction to proceed and stabilizes reduction of MnO4⁻ to MnO2",
+      "It acts as the primary reducing sugar",
+      "It precipitates sodium chloride out of solution",
+      "It neutralizes the solution to pH 1"
+    ],
+    "ans": 0,
+    "rat": "NaOH supplies OH⁻ ions to establish the basic medium required for permanganate reduction to MnO2."
+  },
+  {
+    "id": 56,
+    "mod": 5,
+    "q": "In the KMnO₄ + C₆H₁₂O₆ + NaOH reaction, which ions are spectator ions that remain unchanged in solution?",
+    "opts": [
+      "Na⁺ (and K⁺) ions",
+      "MnO4⁻ and MnO2",
+      "C6H12O6 and C6H11O7⁻",
+      "OH⁻ and H2O"
+    ],
+    "ans": 0,
+    "rat": "Alkali metal cations (Na⁺, K⁺) do not change oxidation state or precipitate, so they are omitted from the net ionic equation."
+  },
+  {
+    "id": 57,
+    "mod": 5,
+    "q": "Match the manganese species formed from purple MnO₄⁻ (+7) in (1) Acidic, (2) Neutral/slightly basic, and (3) Strongly basic solutions along with their colors and Mn oxidation numbers:",
+    "opts": [
+      "(1) Acidic: Mn²⁺ (pale pink/colorless, +2); (2) Neutral/slightly basic: MnO2 (brown ppt, +4); (3) Strongly basic: MnO4²⁻ (green, +6)",
+      "(1) Acidic: MnO4²⁻ (green, +6); (2) Neutral: Mn²⁺ (pink, +2); (3) Strongly basic: MnO2 (brown, +4)",
+      "All three solutions produce MnO2 with oxidation state +7",
+      "(1) Acidic: Mn metal (0); (2) Neutral: Mn2O7 (+7); (3) Basic: MnCl2 (+2)"
+    ],
+    "ans": 0,
+    "rat": "Permanganate (+7) reduces to Mn²⁺ (+2, pale pink) in acid, MnO2 (+4, brown solid) in neutral/mild base, and manganate MnO4²⁻ (+6, green) in strong base."
+  },
+  {
+    "id": 58,
+    "mod": 5,
+    "q": "When pure substances are heated, what primary inference can be made, and is this always true for every substance?",
+    "opts": [
+      "Pure substances undergo predictable physical changes (melting, boiling, sublimation) at fixed temperatures, though NOT always—some decompose chemically (like sugar charring) before melting/boiling",
+      "All pure substances always sublime directly into gas without ever decomposing",
+      "Pure substances never change state or temperature when heated",
+      "All pure substances turn into sodium chloride upon heating"
+    ],
+    "ans": 0,
+    "rat": "While pure substances have sharp physical transition points, thermally unstable compounds undergo chemical decomposition upon heating."
+  },
+  {
+    "id": 59,
+    "mod": 5,
+    "q": "What is the oxidation state of Manganese in the deep purple permanganate ion (MnO₄⁻)?",
+    "opts": [
+      "+7",
+      "+4",
+      "+2",
+      "+6"
+    ],
+    "ans": 0,
+    "rat": "With four oxygens at −2 each (−8) and an overall ion charge of −1, Mn has an oxidation state of +7."
+  },
+  {
+    "id": 60,
+    "mod": 5,
+    "q": "Which balanced net ionic equation represents the reaction of KMnO₄ with glucose in basic solution?",
+    "opts": [
+      "2MnO4⁻(aq) + 3C6H12O6(aq) + 4OH⁻(aq) → 2MnO2(s) + 3C6H11O7⁻(aq) + 2H2O(l)",
+      "MnO4⁻(aq) + H⁺(aq) → MnO2(s) + O2(g)",
+      "Ca²⁺(aq) + CO3²⁻(aq) → CaCO3(s)",
+      "H⁺(aq) + OH⁻(aq) → H2O(l)"
+    ],
+    "ans": 0,
+    "rat": "2 moles of MnO4⁻ oxidize 3 moles of glucose in the presence of 4 OH⁻ to produce 2 MnO2(s), 3 gluconate ions, and 2 H2O."
+  },
+  {
+    "id": 61,
+    "mod": 6,
+    "q": "When Acetic Acid (CH₃COOH) is tested with four common indicators, what are the exact color results for (1) Red litmus, (2) Blue litmus, (3) Phenolphthalein, and (4) Methyl orange?",
+    "opts": [
+      "(1) Red litmus stays red; (2) Blue litmus turns red; (3) Phenolphthalein stays colorless; (4) Methyl orange turns red",
+      "(1) Red litmus turns blue; (2) Blue litmus stays blue; (3) Phenolphthalein turns bright pink; (4) Methyl orange turns yellow",
+      "(1) Red litmus turns green; (2) Blue litmus turns yellow; (3) Phenolphthalein turns blue; (4) Methyl orange turns colorless",
+      "All four indicators turn dark violet"
+    ],
+    "ans": 0,
+    "rat": "In acidic solutions, blue litmus turns red, red litmus stays red, phenolphthalein stays colorless (pink only in base), and methyl orange turns red (yellow in base)."
+  },
+  {
+    "id": 62,
+    "mod": 6,
+    "q": "What is the color of Phenolphthalein in (1) acidic/neutral solutions versus (2) basic solutions?",
+    "opts": [
+      "(1) Colorless in acidic/neutral; (2) Pink in basic solutions",
+      "(1) Red in acidic; (2) Yellow in basic solutions",
+      "(1) Blue in acidic; (2) Red in basic solutions",
+      "(1) Pink in acidic; (2) Colorless in basic solutions"
+    ],
+    "ans": 0,
+    "rat": "Phenolphthalein is colorless below pH ~8.2 and turns pink/magenta in alkaline solutions."
+  },
+  {
+    "id": 63,
+    "mod": 6,
+    "q": "In Experiment 6 Part C (Hydrolysis of Salts), how does an aqueous solution of Ferric chloride (FeCl₃) affect blue and red litmus paper, and why?",
+    "opts": [
+      "Turns blue litmus RED (red stays red); FeCl3 is an acidic salt formed from a strong acid (HCl) and a weak base (Fe(OH)3)",
+      "Turns red litmus BLUE; FeCl3 is a basic salt from a strong base and weak acid",
+      "No color change on either litmus paper; FeCl3 is completely neutral",
+      "Bleaches both litmus papers white"
+    ],
+    "ans": 0,
+    "rat": "Fe³⁺ hydrolyzes in water to generate H₃O⁺, making FeCl₃ acidic and turning blue litmus red."
+  },
+  {
+    "id": 64,
+    "mod": 6,
+    "q": "How do aqueous solutions of (1) Sodium chloride (NaCl) and (2) Ammonium acetate (CH₃COONH₄) affect red and blue litmus paper?",
+    "opts": [
+      "Neither changes red or blue litmus paper—both solutions are neutral (NaCl = strong acid + strong base; CH3COONH4 = weak acid + weak base of matched strength)",
+      "Both turn blue litmus red strongly",
+      "NaCl turns red litmus blue; CH3COONH4 turns blue litmus red",
+      "Both turn phenolphthalein deep pink"
+    ],
+    "ans": 0,
+    "rat": "NaCl (HCl + NaOH) does not hydrolyze (neutral), and CH3COONH4 (acetic acid + NH4OH) has nearly equal Ka and Kb, yielding a neutral solution."
+  },
+  {
+    "id": 65,
+    "mod": 6,
+    "q": "Distinguish among Strong Electrolytes, Weak Electrolytes, and Non-electrolytes based on ionization and electrical conductivity:",
+    "opts": [
+      "Strong: completely ionized, very good conductors (NaCl, H2SO4, NaOH); Weak: partially ionized, poor conductors (CH3COOH); Non-electrolytes: do not ionize or conduct (sugar, glycerol)",
+      "Strong: covalent molecules that never conduct; Weak: fully dissociated salts; Non-electrolytes: HCl and NaOH",
+      "Strong: sugar and glycerol; Weak: NaCl and NaOH; Non-electrolytes: H2SO4",
+      "All three conduct electricity equally well in distilled water"
+    ],
+    "ans": 0,
+    "rat": "Electrical conductivity in aqueous solution depends on mobile ion concentration: complete ionization (strong), partial ionization (weak), or zero ionization (non-electrolyte)."
+  },
+  {
+    "id": 66,
+    "mod": 6,
+    "q": "Which group lists the 6 classic Strong Acids given in Experiment 6?",
+    "opts": [
+      "HClO4, HCl, HBr, HI, HNO3, H2SO4",
+      "CH3COOH, HF, H3PO4, H2CO3, H2S, HCN",
+      "LiOH, NaOH, KOH, Ca(OH)2, Sr(OH)2, Ba(OH)2",
+      "NH3, HSO4⁻, SO4²⁻, Cl⁻, CH3COO⁻, F⁻"
+    ],
+    "ans": 0,
+    "rat": "The six strong acids are perchloric (HClO4), hydrochloric (HCl), hydrobromic (HBr), hydroiodic (HI), nitric (HNO3), and sulfuric (H2SO4) acids."
+  },
+  {
+    "id": 67,
+    "mod": 6,
+    "q": "Which group lists the 6 classic Strong Bases given in Experiment 6?",
+    "opts": [
+      "LiOH, NaOH, KOH, Ca(OH)2, Sr(OH)2, Ba(OH)2",
+      "NH3, NH4OH, CH3NH2, C6H5NH2, Mg(OH)2, Fe(OH)3",
+      "HClO4, HCl, HBr, HI, HNO3, H2SO4",
+      "NaCl, KCl, CaCl2, Na2CO3, NaHCO3, CH3COONa"
+    ],
+    "ans": 0,
+    "rat": "Group 1A hydroxides (LiOH, NaOH, KOH) and heavy Group 2A hydroxides (Ca(OH)2, Sr(OH)2, Ba(OH)2) are strong bases."
+  },
+  {
+    "id": 68,
+    "mod": 6,
+    "q": "Which of the following compounds is classified as a NON-ELECTROLYTE in Experiment 6?",
+    "opts": [
+      "Sugar (sucrose) and Glycerol",
+      "Sulfuric acid (H2SO4)",
+      "Sodium hydroxide (NaOH)",
+      "Acetic acid (CH3COOH)"
+    ],
+    "ans": 0,
+    "rat": "Sugar and glycerol dissolve as intact neutral molecules without dissociating into ions, so they do not conduct electricity."
+  },
+  {
+    "id": 69,
+    "mod": 6,
+    "q": "Why is Acetic acid (CH₃COOH) classified as a WEAK electrolyte?",
+    "opts": [
+      "It only partially ionizes into CH3COO⁻ and H⁺ ions in water, leaving mostly intact covalent molecules",
+      "It completely dissociates 100% into ions",
+      "It is completely insoluble in water",
+      "It is an ionic metal salt"
+    ],
+    "ans": 0,
+    "rat": "Weak acids like CH3COOH establish an equilibrium with low percent ionization, producing few ions and weak electrical conduction."
+  },
+  {
+    "id": 70,
+    "mod": 6,
+    "q": "What ion is formed when a hydrogen ion (H⁺) released by an acid combines with a water molecule in aqueous solution?",
+    "opts": [
+      "Hydronium ion (H3O⁺)",
+      "Hydroxyl ion (OH⁻)",
+      "Ammonium ion (NH4⁺)",
+      "Peroxide ion (O2²⁻)"
+    ],
+    "ans": 0,
+    "rat": "Free protons (H⁺) associate with H2O molecules to form hydronium ions (H3O⁺)."
+  },
+  {
+    "id": 71,
+    "mod": 6,
+    "q": "Which list contains ONLY Weak Acids from Experiment 6?",
+    "opts": [
+      "CH3COOH, HF, H3PO4, H2CO3, H2S, and carboxylic acids",
+      "HCl, HBr, HI, HNO3",
+      "H2SO4 and HClO4",
+      "NaOH, KOH, Ba(OH)2"
+    ],
+    "ans": 0,
+    "rat": "Acetic acid, hydrofluoric acid, phosphoric acid, carbonic acid, hydrosulfuric acid, and carboxylic acids are weak acids."
+  },
+  {
+    "id": 72,
+    "mod": 6,
+    "q": "What color does Methyl Orange exhibit in (1) acidic solutions versus (2) basic solutions?",
+    "opts": [
+      "(1) Red in acidic solutions; (2) Yellow in basic solutions",
+      "(1) Yellow in acidic solutions; (2) Red in basic solutions",
+      "(1) Colorless in acidic solutions; (2) Pink in basic solutions",
+      "(1) Blue in acidic solutions; (2) Green in basic solutions"
+    ],
+    "ans": 0,
+    "rat": "Methyl orange turns red in acidic media and yellow in basic media."
+  },
+  {
+    "id": 73,
+    "mod": 7,
+    "q": "What happens when table sugar (sucrose, C₁₂H₂₂O₁₁) is heated strongly in a dry test tube during the Test for Carbon?",
+    "opts": [
+      "It melts, gives off foggy water vapor (dehydration), and leaves a black powdery residue of charcoal (carbon): C12H22O11(s) → 12C(s) + 11H2O(g)",
+      "It burns cleanly with zero residue and forms a silver mirror",
+      "It turns into purple potassium permanganate crystals",
+      "It releases green copper halide flames"
+    ],
+    "ans": 0,
+    "rat": "Charring dehydrates sucrose, driving off water vapor and leaving black elemental carbon (charcoal)."
+  },
+  {
+    "id": 74,
+    "mod": 7,
+    "q": "Why do Naphthalene (C₁₀H₈) and Ethyl alcohol (C₂H₅OH) NOT leave a black charcoal residue when burned in Part I-B (Non-Charring of Organic Compounds)?",
+    "opts": [
+      "Naphthalene sublimes/crystallizes on cool surfaces and undergoes combustion to CO2 + H2O, while volatile ethyl alcohol evaporates and burns completely to CO2 + H2O",
+      "Neither naphthalene nor ethyl alcohol contains carbon atoms",
+      "Both compounds are non-flammable inorganic salts",
+      "Both decompose into pure metallic sodium"
+    ],
+    "ans": 0,
+    "rat": "Volatile organic compounds that evaporate/sublime and combust completely (C10H8 + 12O2 → 10CO2 + 4H2O; C2H5OH + 3O2 → 2CO2 + 3H2O) do not char."
+  },
+  {
+    "id": 75,
+    "mod": 7,
+    "q": "When dry egg albumin is heated alone in a dry test tube (Test for Carbon and Hydrogen), what two observations confirm the presence of Carbon and Hydrogen?",
+    "opts": [
+      "Black charring/carbonization residue confirms Carbon; condensation of water vapor droplets at the mouth of the test tube confirms Hydrogen",
+      "Green flame confirms Carbon; yellow precipitate confirms Hydrogen",
+      "Urine-like ammonia odor confirms Carbon; brick-red Cu2O confirms Hydrogen",
+      "White BaSO4 precipitate confirms Carbon; blue cobalt paper confirms Hydrogen"
+    ],
+    "ans": 0,
+    "rat": "Oxidation/thermal decomposition of protein leaves black carbon residue (C) and forms water droplets near the cooler tube mouth (H)."
+  },
+  {
+    "id": 76,
+    "mod": 7,
+    "q": "In the Test for Nitrogen (Part III of Exp. 7), dry egg albumin is heated with soda lime (lime soda). What gas is evolved, and what two observations confirm Nitrogen?",
+    "opts": [
+      "Ammonia gas (NH3) is evolved, confirmed by its characteristic urine-like odor and turning moist red litmus paper BLUE",
+      "Hydrogen sulfide gas (H2S) is evolved, confirmed by turning lead acetate paper black",
+      "Carbon dioxide gas (CO2) is evolved, confirmed by extinguishing a glowing splint",
+      "Chlorine gas (Cl2) is evolved, confirmed by a green flame"
+    ],
+    "ans": 0,
+    "rat": "Heating protein nitrogen with soda lime releases basic ammonia gas (NH3), which smells pungent/urine-like and turns red litmus blue."
+  },
+  {
+    "id": 77,
+    "mod": 7,
+    "q": "In the Test for Sulfur (Part IV of Exp. 7), dry egg albumin is heated with NaOH, cooled, and treated with Lead Acetate [Pb(Ac)₂] solution. What confirms the presence of Sulfur?",
+    "opts": [
+      "Formation of a black precipitate of lead(II) sulfide (PbS)",
+      "Formation of a yellow crystalline ammonium phosphomolybdate precipitate",
+      "Evolution of ammonia gas turning red litmus blue",
+      "Formation of a shiny metallic silver mirror"
+    ],
+    "ans": 0,
+    "rat": "NaOH converts organic sulfur into sulfide ions (S²⁻), which react with Pb²⁺ from lead acetate to form black PbS precipitate."
+  },
+  {
+    "id": 78,
+    "mod": 7,
+    "q": "During the Sulfur test on egg albumin, what color progression occurs upon heating with NaOH and then adding lead acetate?",
+    "opts": [
+      "Effervescence with a yellow solution upon heating, turning dark orange and forming a black PbS precipitate when lead acetate is added",
+      "Deep purple solution turning bright green",
+      "Colorless solution turning bright pink with phenolphthalein",
+      "Blue precipitate turning white upon drying"
+    ],
+    "ans": 0,
+    "rat": "Heating albumin with NaOH produces a yellow solution with effervescence that darkens to orange and yields black PbS upon adding lead acetate."
+  },
+  {
+    "id": 79,
+    "mod": 7,
+    "q": "In the Test for Phosphorus (Part V of Exp. 7), dry egg albumin is heated with HNO₃ and H₂SO₄, cooled, diluted with water, and treated with ammonium molybdate. What confirms Phosphorus?",
+    "opts": [
+      "Formation of a yellow crystalline precipitate of ammonium phosphomolybdate",
+      "Formation of a black precipitate of lead sulfide (PbS)",
+      "A bright green Bunsen flame",
+      "A sweet wintergreen odor"
+    ],
+    "ans": 0,
+    "rat": "Oxidizing organic phosphorus to phosphate and adding ammonium molybdate yields the characteristic canary-yellow crystalline ammonium phosphomolybdate precipitate."
+  },
+  {
+    "id": 80,
+    "mod": 7,
+    "q": "In the Test for Halogens (Beilstein test, Part VI of Exp. 7), a heated copper wire is moistened with chloroform (CHCl₃) or iodoform (CHI₃) and returned to the flame. What observation confirms halogens, and why?",
+    "opts": [
+      "A green flame is produced due to the formation and volatilization/decomposition of volatile copper halides (CuCl2 / CuI2)",
+      "A black charcoal residue forms due to dehydration of copper",
+      "A yellow precipitate of ammonium phosphomolybdate forms on the wire",
+      "Red litmus paper turns blue above the wire"
+    ],
+    "ans": 0,
+    "rat": "Chlorine in chloroform and iodine in iodoform react with hot oxidized copper wire to form copper halides that emit a green flame."
+  },
+  {
+    "id": 81,
+    "mod": 7,
+    "q": "Why was dry egg albumin selected as the test sample for Carbon, Hydrogen, Nitrogen, Sulfur, and Phosphorus in Experiment 7?",
+    "opts": [
+      "Egg albumin is a protein rich in C, H, O, N, S, and associated P, making it ideal for demonstrating qualitative elemental analysis of organic biomolecules",
+      "Egg albumin is a pure inorganic salt of sodium chloride",
+      "Egg albumin contains only chlorine and iodine",
+      "Egg albumin is a simple alkane hydrocarbon"
+    ],
+    "ans": 0,
+    "rat": "Proteins contain C, H, N, S (cysteine/methionine), and P (phosphoproteins), allowing detection of all five elements from one biological sample."
+  },
+  {
+    "id": 82,
+    "mod": 7,
+    "q": "What is the balanced chemical equation for the complete combustion of Naphthalene (C₁₀H₈) in Experiment 7?",
+    "opts": [
+      "C10H8 + 12O2 → 10CO2 + 4H2O",
+      "C10H8 + 5O2 → 10C + 4H2O",
+      "C10H8 + 10O2 → 10CO + 4H2O",
+      "2C10H8 + O2 → 20C + 8H2"
+    ],
+    "ans": 0,
+    "rat": "10 C require 10 CO2 (20 O) and 8 H require 4 H2O (4 O), totaling 24 O atoms = 12 O2."
+  },
+  {
+    "id": 83,
+    "mod": 7,
+    "q": "Which specific halogens are present in the two reagents tested on the copper wire in Experiment 7 Part VI: Chloroform and Iodoform?",
+    "opts": [
+      "Chlorine (Cl) in chloroform and Iodine (I) in iodoform",
+      "Fluorine (F) in chloroform and Bromine (Br) in iodoform",
+      "Bromine (Br) in chloroform and Chlorine (Cl) in iodoform",
+      "Astatine (At) in chloroform and Fluorine (F) in iodoform"
+    ],
+    "ans": 0,
+    "rat": "Chloroform (CHCl3) supplies chlorine and iodoform (CHI3) supplies iodine for the copper halide green flame test."
+  },
+  {
+    "id": 84,
+    "mod": 7,
+    "q": "What is the balanced chemical equation for the charring (thermal dehydration) of sucrose?",
+    "opts": [
+      "C12H22O11(s) → 12C(s) + 11H2O(g)",
+      "C12H22O11(s) + 12O2(g) → 12CO2(g) + 11H2O(g)",
+      "C12H22O11(s) → 6C2H5OH + 6CO2",
+      "C12H22O11(s) → 12CH4 + 11O2"
+    ],
+    "ans": 0,
+    "rat": "Heating sucrose without excess combustion drives off 11 molecules of water vapor per molecule, leaving 12 atoms of black solid carbon."
+  },
+  {
+    "id": 85,
+    "mod": 8,
+    "q": "In Experiment 8 Part A (Flammability Test), how do Ethyl alcohol and Sodium hydroxide (NaOH) behave when exposed to a flame?",
+    "opts": [
+      "Ethyl alcohol burns readily with a clean pale blue flame (flammable organic compound); NaOH does not burn or support combustion (nonflammable inorganic compound)",
+      "NaOH burns with a bright blue flame; Ethyl alcohol does not burn",
+      "Both ethyl alcohol and NaOH ignite explosively",
+      "Neither ethyl alcohol nor NaOH reacts with heat"
+    ],
+    "ans": 0,
+    "rat": "Most organic compounds (like ethanol) are combustible, whereas ionic inorganic compounds (like NaOH) are nonflammable."
+  },
+  {
+    "id": 86,
+    "mod": 8,
+    "q": "Can flammability alone be used as an absolute, infallible rule to classify every chemical compound as organic or inorganic?",
+    "opts": [
+      "No—while most organic compounds burn and most inorganic compounds do not, exceptions exist (e.g., CCl4 is nonflammable organic; H2 or Mg burns as inorganic)",
+      "Yes—every single organic compound burns and zero inorganic substances ever burn",
+      "Yes—only gases can ever be classified as organic",
+      "No—because organic compounds never contain carbon"
+    ],
+    "ans": 0,
+    "rat": "As noted in Exp. 8 Post-Lab Q1, flammability is a helpful general indicator but not an absolute standalone test."
+  },
+  {
+    "id": 87,
+    "mod": 8,
+    "q": "In Experiment 8 Part B (Solubility Test), how does Naphthalene behave in (1) Water versus (2) Diethyl ether?",
+    "opts": [
+      "(1) Insoluble in polar water; (2) Dissolves readily in nonpolar organic ether",
+      "(1) Dissolves readily in water; (2) Completely insoluble in ether",
+      "Insoluble in both water and ether",
+      "Miscible in all proportions with both water and ether"
+    ],
+    "ans": 0,
+    "rat": "Naphthalene (C10H8) is a nonpolar aromatic hydrocarbon, so it dissolves in nonpolar ether but not in polar water."
+  },
+  {
+    "id": 88,
+    "mod": 8,
+    "q": "How does Sodium chloride (NaCl) behave in (1) Water versus (2) Diethyl ether in Experiment 8?",
+    "opts": [
+      "(1) Dissolves readily in polar water; (2) Does not dissolve in nonpolar ether",
+      "(1) Does not dissolve in water; (2) Dissolves readily in ether",
+      "Dissolves equally well in both water and ether",
+      "Reacts violently with ether to form HCl gas"
+    ],
+    "ans": 0,
+    "rat": "NaCl is an ionic/polar compound stabilized by ion-dipole interactions in water, making it insoluble in nonpolar ether."
+  },
+  {
+    "id": 89,
+    "mod": 8,
+    "q": "What fundamental solubility principle is demonstrated by the contrasting behaviors of Naphthalene and NaCl in water and ether?",
+    "opts": [
+      "'Like dissolves like'—polar/ionic solutes dissolve in polar solvents (water), while nonpolar solutes dissolve in nonpolar solvents (ether)",
+      "'Opposites always dissolve'—ionic salts dissolve best in nonpolar hydrocarbons",
+      "All solids dissolve better in cold ether than in water",
+      "Molecular weight alone determines solubility regardless of polarity"
+    ],
+    "ans": 0,
+    "rat": "Substances with similar intermolecular forces and polarity readily solvate each other ('like dissolves like')."
+  },
+  {
+    "id": 90,
+    "mod": 8,
+    "q": "Which two experimental properties were directly used in Experiment 8 to differentiate organic compounds from inorganic compounds?",
+    "opts": [
+      "Flammability (combustibility) and Solubility (in polar water vs. nonpolar ether)",
+      "Radioactivity and Magnetic susceptibility",
+      "Optical rotation and Refractive index",
+      "Surface tension and Viscosity"
+    ],
+    "ans": 0,
+    "rat": "Experiment 8 explicitly tests flammability (Part A) and differential solubility in water vs. ether (Part B)."
+  },
+  {
+    "id": 91,
+    "mod": 8,
+    "q": "Why is it practically important in laboratory work to distinguish between organic and inorganic compounds?",
+    "opts": [
+      "Because they differ in flammability, solvent compatibility, reactivity, and storage/safety requirements, guiding proper handling and fire precautions",
+      "Because organic compounds can be stored next to open Bunsen flames safely",
+      "Because inorganic compounds are always volatile gases",
+      "Because organic compounds never require safety goggles"
+    ],
+    "ans": 0,
+    "rat": "Recognizing organic flammability and nonpolar solvent behavior prevents fires, improper waste mixing, and failed extractions."
+  },
+  {
+    "id": 92,
+    "mod": 8,
+    "q": "Which pair correctly classifies the four test substances used in Experiment 8?",
+    "opts": [
+      "Organic: Ethyl alcohol and Naphthalene; Inorganic: NaOH and NaCl",
+      "Organic: NaOH and NaCl; Inorganic: Ethyl alcohol and Naphthalene",
+      "Organic: Ethyl alcohol and NaCl; Inorganic: Naphthalene and NaOH",
+      "All four are inorganic salts"
+    ],
+    "ans": 0,
+    "rat": "Ethyl alcohol (C2H5OH) and naphthalene (C10H8) are carbon-based organic compounds; NaOH and NaCl are ionic inorganic compounds."
+  },
+  {
+    "id": 93,
+    "mod": 8,
+    "q": "If an unknown white crystalline solid is nonflammable, dissolves completely in distilled water, and remains undissolved at the bottom of a test tube of diethyl ether, what is the best inference?",
+    "opts": [
+      "It is likely an ionic or highly polar inorganic compound (similar to NaCl)",
+      "It is likely a nonpolar aromatic hydrocarbon (similar to naphthalene)",
+      "It is a volatile alkane liquid",
+      "It is pure elemental carbon"
+    ],
+    "ans": 0,
+    "rat": "Nonflammability combined with high water solubility and ether insolubility is characteristic of ionic/polar inorganic salts."
+  },
+  {
+    "id": 94,
+    "mod": 8,
+    "q": "If an unknown volatile liquid ignites easily with a clean pale blue flame and mixes completely with ether, what is the best inference?",
+    "opts": [
+      "It is an organic compound (such as an alcohol or hydrocarbon)",
+      "It is aqueous sodium hydroxide",
+      "It is concentrated sulfuric acid",
+      "It is an insoluble metal oxide"
+    ],
+    "ans": 0,
+    "rat": "High combustibility with a clean blue flame and solubility in organic solvents points directly to an organic compound."
+  },
+  {
+    "id": 95,
+    "mod": 8,
+    "q": "Why does diethyl ether serve as a good solvent for naphthalene in Experiment 8?",
+    "opts": [
+      "Diethyl ether is a relatively nonpolar organic solvent capable of solvating nonpolar naphthalene molecules via dispersion forces",
+      "Diethyl ether forms ionic crystals with naphthalene",
+      "Diethyl ether is a strong mineral acid that oxidizes naphthalene to CO2",
+      "Diethyl ether is more polar than water"
+    ],
+    "ans": 0,
+    "rat": "Ether's ethyl groups make it an effective organic solvent for nonpolar compounds like naphthalene."
+  },
+  {
+    "id": 96,
+    "mod": 8,
+    "q": "Which safety precaution is critical when performing solubility tests with diethyl ether alongside flammability tests?",
+    "opts": [
+      "Keep diethyl ether far away from any open Bunsen burner flame because ether vapors are extremely volatile and flammable",
+      "Boil diethyl ether directly over a Meker burner",
+      "Pour unused ether down the sink with hot water",
+      "Use ether to extinguish an alcohol fire"
+    ],
+    "ans": 0,
+    "rat": "Diethyl ether has a very low boiling point (34.6 °C) and heavy, highly flammable vapors that can ignite from distant flames."
+  },
+  {
+    "id": 97,
+    "mod": 9,
+    "q": "In Experiment 9 Table 1 (Solubility of Alcohols in Water), how do Ethanol, Isopropanol, and tert-Butanol behave when mixed with water, and why?",
+    "opts": [
+      "All three mix completely to form clear homogeneous solutions (soluble/miscible) because their –OH groups form hydrogen bonds with water",
+      "All three separate into two insoluble oily layers",
+      "Only ethanol dissolves; isopropanol and tert-butanol form white precipitates",
+      "Only tert-butanol dissolves because it has no hydrocarbon chain"
+    ],
+    "ans": 0,
+    "rat": "Small 2- to 4-carbon alcohols have sufficient hydrogen-bonding capacity via –OH to remain completely miscible with water."
+  },
+  {
+    "id": 98,
+    "mod": 9,
+    "q": "In the Lucas Test (Experiment 9 Table 2), what are the expected times for turbidity and structural classifications of (1) Ethanol, (2) Isopropanol, and (3) tert-Butanol?",
+    "opts": [
+      "(1) Ethanol: no visible turbidity at room temp (1° alcohol); (2) Isopropanol: gradual cloudiness in several minutes (2° alcohol); (3) tert-Butanol: immediate rapid cloudiness (3° alcohol)",
+      "(1) Ethanol: immediate cloudiness (3°); (2) Isopropanol: no reaction (1°); (3) tert-Butanol: several minutes (2°)",
+      "All three turn brick-red immediately",
+      "All three form a shiny silver mirror in 10 seconds"
+    ],
+    "ans": 0,
+    "rat": "Lucas reagent (ZnCl2/HCl) converts alcohols into insoluble alkyl chlorides at rates following 3° (immediate) > 2° (minutes) >> 1° (no reaction at room temp)."
+  },
+  {
+    "id": 99,
+    "mod": 9,
+    "q": "Mechanistically, why does tert-butanol react immediately with Lucas reagent while ethanol shows no visible reaction at room temperature?",
+    "opts": [
+      "tert-Butanol is a 3° alcohol that readily forms a stable tertiary carbocation intermediate, rapidly yielding insoluble tert-butyl chloride; primary ethanol cannot easily form a stable carbocation",
+      "Ethanol is a gas that evaporates out of the tube before HCl is added",
+      "tert-Butanol contains an aldehyde group that reduces Zn²⁺",
+      "Ethanol forms a precipitate that redissolves in water"
+    ],
+    "ans": 0,
+    "rat": "SN1 reactivity in the Lucas test depends on carbocation stability: tertiary carbocations form rapidly, whereas primary carbocations are unstable."
+  },
+  {
+    "id": 100,
+    "mod": 9,
+    "q": "Write the chemical equation for the positive Lucas test reaction of tert-butanol with hydrochloric acid:",
+    "opts": [
+      "(CH3)3COH + HCl → (CH3)3CCl + H2O",
+      "(CH3)3COH + NaOH → (CH3)3CONa + H2O",
+      "CH3CH2OH + O2 → CH3COOH + H2O",
+      "(CH3)3COH + Cu²⁺ → Cu2O + H2O"
+    ],
+    "ans": 0,
+    "rat": "tert-Butanol reacts with HCl (catalyzed by ZnCl2) to form insoluble tert-butyl chloride ((CH3)3CCl), causing immediate cloudiness/turbidity."
+  },
+  {
+    "id": 101,
+    "mod": 9,
+    "q": "In the 2,4-DNP (2,4-dinitrophenylhydrazine) Test (Experiment 9 Table 3), what are the results for Acetone, Formaldehyde, and Phenol?",
+    "opts": [
+      "Acetone (ketone) and Formaldehyde (aldehyde) both give a yellow/orange precipitate; Phenol gives NO precipitate",
+      "Only Phenol gives a yellow/orange precipitate; Acetone and Formaldehyde do not react",
+      "Only Formaldehyde reacts; Acetone and Phenol give no precipitate",
+      "All three produce a black silver precipitate"
+    ],
+    "ans": 0,
+    "rat": "2,4-DNP reacts with the reactive carbonyl group (C=O) of both aldehydes and ketones to form yellow-orange hydrazone precipitates; phenol lacks a C=O group."
+  },
+  {
+    "id": 102,
+    "mod": 9,
+    "q": "Why does Phenol give a NEGATIVE result in the 2,4-DNP test despite containing an oxygen atom?",
+    "opts": [
+      "Phenol's functional group is a phenolic hydroxyl (–OH) on an aromatic ring, NOT an aldehyde or ketone carbonyl group (C=O)",
+      "Phenol is completely insoluble in all organic solvents",
+      "Phenol destroys 2,4-DNP by turning it into metallic silver",
+      "Phenol is a tertiary alcohol"
+    ],
+    "ans": 0,
+    "rat": "2,4-DNP specifically detects aldehyde and ketone C=O groups; phenolic –OH does not undergo hydrazone condensation."
+  },
+  {
+    "id": 103,
+    "mod": 9,
+    "q": "In Tollens' Test (Experiment 9 Table 4), how do Formaldehyde and Acetone behave?",
+    "opts": [
+      "Formaldehyde produces a shiny silver mirror (or dark/black Ag precipitate), confirming an aldehyde; Acetone shows no visible change",
+      "Acetone produces a shiny silver mirror; Formaldehyde shows no visible change",
+      "Both Formaldehyde and Acetone produce a brick-red precipitate",
+      "Neither compound reacts with Tollens' reagent"
+    ],
+    "ans": 0,
+    "rat": "Tollen's diamminesilver(I) reagent oxidizes aldehydes (reducing Ag⁺ to metallic Ag mirror), whereas ketones like acetone resist mild oxidation."
+  },
+  {
+    "id": 104,
+    "mod": 9,
+    "q": "In Fehling's Test (Experiment 9 Table 5), what observation distinguishes Formaldehyde from Acetone?",
+    "opts": [
+      "Formaldehyde reduces blue Cu²⁺ ions to a brick-red precipitate of copper(I) oxide (Cu2O); Acetone gives no precipitate and the solution remains blue",
+      "Acetone produces a brick-red Cu2O precipitate; Formaldehyde stays blue",
+      "Formaldehyde turns the blue solution bright purple; Acetone forms a silver mirror",
+      "Both turn the solution bright green"
+    ],
+    "ans": 0,
+    "rat": "Aliphatic aldehydes reduce copper(II) in Fehling's solution to brick-red Cu2O(s), while ketones do not react."
+  },
+  {
+    "id": 105,
+    "mod": 9,
+    "q": "In both Tollens' test and Fehling's test, what is Formaldehyde (HCHO) oxidized into under basic conditions?",
+    "opts": [
+      "Formate ion (HCOO⁻)",
+      "Methanol (CH3OH)",
+      "Methane gas (CH4)",
+      "Acetone (CH3COCH3)"
+    ],
+    "ans": 0,
+    "rat": "HCHO + 2[Ag(NH3)2]⁺ + 3OH⁻ → HCOO⁻ + 2Ag(s) + 4NH3 + 2H2O; formaldehyde is oxidized to formate while Ag⁺ or Cu²⁺ is reduced."
+  },
+  {
+    "id": 106,
+    "mod": 9,
+    "q": "An unknown liquid gives a bright orange precipitate with 2,4-DNP, shows NO change with Tollens' reagent, and stays blue in Fehling's test. What functional group does it contain?",
+    "opts": [
+      "A Ketone (such as acetone)",
+      "An Aldehyde (such as formaldehyde)",
+      "A Tertiary alcohol (such as tert-butanol)",
+      "A Phenol"
+    ],
+    "ans": 0,
+    "rat": "Positive 2,4-DNP proves a C=O carbonyl group is present; negative Tollens' and Fehling's tests rule out an aldehyde, leaving a ketone."
+  },
+  {
+    "id": 107,
+    "mod": 9,
+    "q": "What chemical species is responsible for the brick-red precipitate in a positive Fehling's test?",
+    "opts": [
+      "Copper(I) oxide (Cu2O)",
+      "Metallic copper (Cu)",
+      "Copper(II) sulfate (CuSO4)",
+      "Lead(II) sulfide (PbS)"
+    ],
+    "ans": 0,
+    "rat": "Cu²⁺ ions are reduced to insoluble brick-red cuprous oxide, Cu2O(s)."
+  },
+  {
+    "id": 108,
+    "mod": 9,
+    "q": "Which reagent sequence cleanly classifies an unknown alcohol as 1°, 2°, or 3°, and then distinguishes an aldehyde from a ketone?",
+    "opts": [
+      "Lucas reagent (ZnCl2/HCl) for 1°/2°/3° alcohols; 2,4-DNP followed by Tollens' or Fehling's test for aldehydes vs. ketones",
+      "Beilstein copper wire for alcohols; Cobalt chloride paper for ketones",
+      "Soda lime for alcohols; Ammonium molybdate for aldehydes",
+      "Lead acetate for alcohols; Methyl orange for ketones"
+    ],
+    "ans": 0,
+    "rat": "Lucas test classifies alcohols by carbocation rate, while 2,4-DNP + Tollens'/Fehling's identifies and differentiates carbonyls."
+  },
+  {
+    "id": 109,
+    "mod": 10,
+    "q": "In Experiment 10, how do Methanol (CH₃OH) and Ethanol (C₂H₅OH) react with both Red and Blue litmus paper?",
+    "opts": [
+      "No color change on either red or blue litmus paper (neutral in aqueous/litmus testing)",
+      "Both turn blue litmus paper bright red like HCl",
+      "Both turn red litmus paper dark blue like NaOH",
+      "Methanol turns blue litmus red while ethanol turns red litmus blue"
+    ],
+    "ans": 0,
+    "rat": "Simple aliphatic alcohols are essentially neutral to litmus paper (no color change)."
+  },
+  {
+    "id": 110,
+    "mod": 10,
+    "q": "Compare the solubility of Methanol and Ethanol in (1) Water, (2) Coconut oil, (3) Camphor oil, and (4) Sugar from Experiment 10:",
+    "opts": [
+      "(1) Completely miscible in water; (2) Insoluble/slightly soluble in coconut oil (two layers); (3) Ethanol is more soluble in camphor oil than methanol; (4) Both are poor solvents for sugar compared with water",
+      "(1) Both are completely insoluble in water; (2) Both dissolve sugar better than water",
+      "(1) Methanol forms two layers with water; (2) Both dissolve coconut oil completely",
+      "Methanol and ethanol have identical solubility in all oils and solids"
+    ],
+    "ans": 0,
+    "rat": "Ethanol's larger ethyl group gives slightly better compatibility with camphor/coconut oils than methanol, while both mix completely with water and poorly dissolve sucrose."
+  },
+  {
+    "id": 111,
+    "mod": 10,
+    "q": "Why is Methanol significantly more toxic to humans upon ingestion than Ethanol?",
+    "opts": [
+      "Methanol is metabolized in the liver into formaldehyde and formic acid, causing severe metabolic acidosis, optic nerve damage/permanent blindness, organ failure, and death",
+      "Methanol immediately converts into solid sodium chloride in the stomach",
+      "Methanol has a higher boiling point than water and blocks breathing",
+      "Methanol is harmless in the liver whereas ethanol causes blindness"
+    ],
+    "ans": 0,
+    "rat": "Hepatic alcohol/aldehyde dehydrogenases oxidize methanol to toxic formaldehyde and formic acid, damaging the retina/optic nerve and causing metabolic acidosis."
+  },
+  {
+    "id": 112,
+    "mod": 10,
+    "q": "What are the balanced chemical equations for the complete combustion of (1) Methanol and (2) Ethanol in Experiment 10?",
+    "opts": [
+      "(1) 2CH3OH + 3O2 → 2CO2 + 4H2O; (2) C2H5OH + 3O2 → 2CO2 + 3H2O",
+      "(1) CH3OH + O2 → CO + 2H2O; (2) C2H5OH + O2 → 2C + 3H2O",
+      "(1) 2CH3OH + O2 → 2HCHO + 2H2O; (2) C2H5OH + O2 → CH3COOH + H2O",
+      "(1) CH3OH + 3O2 → CO2 + 4H2O; (2) 2C2H5OH + 3O2 → 4CO2 + 6H2O"
+    ],
+    "ans": 0,
+    "rat": "Complete combustion of both alcohols yields CO2 and H2O with a clean pale blue flame."
+  },
+  {
+    "id": 113,
+    "mod": 10,
+    "q": "What flame appearance is observed when Methanol and Ethanol undergo combustion in Experiment 10?",
+    "opts": [
+      "Both are highly flammable and burn with a clean pale blue flame",
+      "Both burn with a thick smoky orange flame leaving black soot",
+      "Both burn with a bright green copper flame",
+      "Neither alcohol burns when ignited"
+    ],
+    "ans": 0,
+    "rat": "Low-molecular-weight alcohols have high oxygen content and burn cleanly with a pale blue flame."
+  },
+  {
+    "id": 114,
+    "mod": 10,
+    "q": "Match the primary industrial and laboratory uses of Methanol versus Ethanol listed in Experiment 10:",
+    "opts": [
+      "Methanol: industrial solvent, fuel/fuel additive, chemical manufacturing feedstock; Ethanol: solvent in pharmaceutical/lab preparations, antiseptic/disinfectant, perfumes",
+      "Methanol: antiseptic mouthwash and beverages; Ethanol: strictly toxic antifreeze only",
+      "Methanol: blood anticoagulant; Ethanol: tissue fixative",
+      "Both are used exclusively as solid rocket propellants"
+    ],
+    "ans": 0,
+    "rat": "Because methanol is acutely toxic and causes blindness, its uses are industrial/fuel, whereas ethanol is used in antiseptics, pharmaceuticals, and perfumes."
+  },
+  {
+    "id": 115,
+    "mod": 10,
+    "q": "Why are Methanol and Ethanol poor solvents for table sugar (sucrose) compared to water?",
+    "opts": [
+      "Sucrose has eight –OH groups requiring strong, extensive hydrogen-bonding solvation that water provides much more effectively than mono-hydroxyl alcohols",
+      "Sucrose is a completely nonpolar hydrocarbon",
+      "Methanol and ethanol cannot form any hydrogen bonds",
+      "Sucrose reacts chemically with ethanol to form diethyl ether"
+    ],
+    "ans": 0,
+    "rat": "Water's small size and dual H-bond donor/acceptor sites solvate polyhydroxyl sucrose crystals far better than methanol or ethanol."
+  },
+  {
+    "id": 116,
+    "mod": 10,
+    "q": "What are the common names and chemical formulas for the two alcohols compared in Experiment 10?",
+    "opts": [
+      "Methyl alcohol (CH3OH) and Ethyl alcohol (C2H5OH)",
+      "Isopropyl alcohol (C3H7OH) and Butyl alcohol (C4H9OH)",
+      "Wood alcohol (C2H5OH) and Grain alcohol (CH3OH)",
+      "Benzyl alcohol (C6H5CH2OH) and Phenol (C6H5OH)"
+    ],
+    "ans": 0,
+    "rat": "Methanol (CH3OH) is methyl alcohol; ethanol (C2H5OH) is ethyl alcohol."
+  },
+  {
+    "id": 117,
+    "mod": 10,
+    "q": "Which of the following is NOT a symptom or consequence of acute methanol poisoning?",
+    "opts": [
+      "Improved night vision and rapid alkalosis",
+      "Blurred vision and permanent blindness",
+      "Severe metabolic acidosis",
+      "Nausea, vomiting, abdominal pain, organ damage, and death"
+    ],
+    "ans": 0,
+    "rat": "Formic acid accumulation causes metabolic acidosis and optic nerve toxicity leading to blurred vision or permanent blindness."
+  },
+  {
+    "id": 118,
+    "mod": 10,
+    "q": "How does excessive Ethanol ingestion affect the human body according to Experiment 10?",
+    "opts": [
+      "It depresses the central nervous system, causing impaired coordination, confusion, vomiting, and potentially life-threatening alcohol poisoning",
+      "It converts directly into formic acid and causes instant retinal detachment",
+      "It has zero physiological effect on the nervous system",
+      "It increases oxygen delivery to brain tissue"
+    ],
+    "ans": 0,
+    "rat": "Ethanol acts as a CNS depressant and can cause acute alcohol intoxication/poisoning at high doses."
+  },
+  {
+    "id": 119,
+    "mod": 10,
+    "q": "Why does Ethanol show slightly greater solubility in camphor oil than Methanol?",
+    "opts": [
+      "Ethanol has a slightly larger nonpolar ethyl hydrocarbon portion (C2H5–) than methanol's methyl group (CH3–), interacting better with nonpolar oil components",
+      "Ethanol has two –OH groups while methanol has none",
+      "Methanol is an ionic salt",
+      "Camphor oil is 100% distilled water"
+    ],
+    "ans": 0,
+    "rat": "Increasing hydrocarbon chain length slightly increases London dispersion interactions with organic oils."
+  },
+  {
+    "id": 120,
+    "mod": 10,
+    "q": "In balancing the complete combustion of 1 mole of Methanol (CH₃OH), what fractional or integer coefficient of O₂ is required?",
+    "opts": [
+      "3/2 O2 (or 3 O2 for 2 CH3OH)",
+      "1 O2 for 1 CH3OH",
+      "5 O2 for 1 CH3OH",
+      "1/2 O2 for 1 CH3OH"
+    ],
+    "ans": 0,
+    "rat": "CH3OH + 1.5 O2 → CO2 + 2 H2O (4 O on product side minus 1 O in CH3OH = 3 O atoms = 1.5 O2)."
+  },
+  {
+    "id": 121,
+    "mod": 11,
+    "q": "What is 'Formalin' as used in medical and biological laboratories?",
+    "opts": [
+      "A 35–40% aqueous solution of formaldehyde (CH2O) in water, typically stabilized with a small amount of methanol",
+      "Pure 100% solid paraformaldehyde powder",
+      "A 5% solution of acetic acid in ethanol",
+      "An alkaline solution of sodium hydroxide and acetone"
+    ],
+    "ans": 0,
+    "rat": "Formalin is 35–40% formaldehyde gas dissolved in water with methanol added to inhibit spontaneous polymerization."
+  },
+  {
+    "id": 122,
+    "mod": 11,
+    "q": "How is Formaldehyde prepared in the laboratory versus industrially from Methanol?",
+    "opts": [
+      "Lab: oxidation of methanol using Potassium dichromate (K2Cr2O7) (orange turning pale green/light yellow); Industrial: catalytic air/O2 oxidation over a silver catalyst (2CH3OH + O2 → 2CH2O + 2H2O)",
+      "Lab: reduction of formic acid with NaCl; Industrial: fermentation of glucose",
+      "Lab: heating sucrose with soda lime; Industrial: electrolysis of brine",
+      "Lab: hydrolysis of ethyl acetate; Industrial: cracking of propane"
+    ],
+    "ans": 0,
+    "rat": "Primary alcohol oxidation of methanol yields methanal (formaldehyde) via dichromate in the lab or silver-gauze air oxidation industrially."
+  },
+  {
+    "id": 123,
+    "mod": 11,
+    "q": "What are the physical state, odor, pH range, and litmus paper reactions of Formaldehyde/Formalin?",
+    "opts": [
+      "Colorless gas (clear in solution), sharp pungent/irritating odor, acidic pH range of 3 to 3.5 (turns blue litmus RED; red litmus stays red)",
+      "Deep purple liquid, sweet banana odor, strongly basic pH 13 (turns red litmus blue)",
+      "Odorless yellow solid, neutral pH 7.0",
+      "Brown gas, rotten egg odor, pH 11"
+    ],
+    "ans": 0,
+    "rat": "Formalin has a suffocating pungent odor and an acidic pH of 3–3.5 (due to trace formic acid oxidation), turning blue litmus red."
+  },
+  {
+    "id": 124,
+    "mod": 11,
+    "q": "What is the safe laboratory technique for detecting the pungent odor of formaldehyde fumes during heating/evaporation?",
+    "opts": [
+      "Wafting the vapors gently toward your nose with your hand rather than inhaling directly over the vessel",
+      "Inhaling deeply directly over the boiling test tube",
+      "Tasting one drop of the warm formalin solution",
+      "Heating formalin inside a sealed glass ampoule"
+    ],
+    "ans": 0,
+    "rat": "Wafting prevents mucosal irritation and toxic inhalation of pungent formaldehyde vapors."
+  },
+  {
+    "id": 125,
+    "mod": 11,
+    "q": "What happens when aqueous formaldehyde is evaporated to dryness in the Polymerization test?",
+    "opts": [
+      "A white or light gray solid residue of paraformaldehyde forms as small formaldehyde monomers link together into a polymer",
+      "A shiny metallic silver mirror coats the dish",
+      "A black charcoal mass forms",
+      "The solution turns deep violet"
+    ],
+    "ans": 0,
+    "rat": "Evaporating water induces formaldehyde monomers to polymerize into white/light-gray solid paraformaldehyde."
+  },
+  {
+    "id": 126,
+    "mod": 11,
+    "q": "In the Hardening Action of Formaldehyde test, how does gelatin treated with formalin compare to untreated gelatin in boiling water?",
+    "opts": [
+      "Formalin-treated gelatin becomes hardened and insoluble in boiling water due to protein cross-linking; untreated gelatin remains soft and dissolves in boiling water",
+      "Formalin-treated gelatin dissolves instantly in cold water; untreated gelatin turns into stone",
+      "Both samples dissolve completely at 25 °C",
+      "Formalin turns gelatin into liquid ethanol"
+    ],
+    "ans": 0,
+    "rat": "Formaldehyde cross-links amino groups in proteins (the basis of tissue fixation and embalming), rendering gelatin insoluble even in boiling water."
+  },
+  {
+    "id": 127,
+    "mod": 11,
+    "q": "What are the positive observations for Formaldehyde across (1) Fehling's test, (2) Benedict's cuprous oxide test, and (3) Tollens' test?",
+    "opts": [
+      "(1) Brick-red precipitate; (2) Red/orange Cu2O precipitate; (3) Shiny silver mirror on the test tube walls",
+      "(1) Deep blue clear solution; (2) Yellow crystalline precipitate; (3) Black PbS precipitate",
+      "(1) Green flame; (2) Purple biuret color; (3) Effervescence of CO2",
+      "Negative results in all three tests"
+    ],
+    "ans": 0,
+    "rat": "Because formaldehyde is a strong reducing aldehyde, it reduces Cu²⁺ to red/brick-red Cu2O in Fehling's/Benedict's and Ag⁺ to metallic Ag in Tollens'."
+  },
+  {
+    "id": 128,
+    "mod": 11,
+    "q": "Why does the color change from orange to pale green or light yellow during the laboratory preparation of formaldehyde using Potassium dichromate (K₂Cr₂O₇)?",
+    "opts": [
+      "Orange dichromate(VI) ions (Cr2O7²⁻) are reduced to green/blue-green chromium(III) ions (Cr³⁺) as methanol is oxidized to formaldehyde",
+      "Formaldehyde itself is a dark green solid",
+      "Potassium ions emit green light at room temperature",
+      "Sulfuric acid turns bright green when mixed with water"
+    ],
+    "ans": 0,
+    "rat": "Reduction of orange Cr(VI) to green Cr(III) visually confirms oxidation of the primary alcohol."
+  },
+  {
+    "id": 129,
+    "mod": 11,
+    "q": "Which of the following are major practical and medical uses of Formaldehyde?",
+    "opts": [
+      "Biological specimen preservative & embalming fluid, manufacture of urea/phenol/melamine resins & plywood adhesives, and disinfectant/sterilant",
+      "Food sweetener and carbonated beverage acidulant",
+      "Intravenous blood plasma expander",
+      "Primary fuel in domestic cooking stoves"
+    ],
+    "ans": 0,
+    "rat": "Formaldehyde is widely used in histology/mortuary preservation, thermosetting resins (bakelite/melamine/urea-formaldehyde), and sterilization."
+  },
+  {
+    "id": 130,
+    "mod": 11,
+    "q": "Why is the aldehyde carbonyl group (–CHO) ALWAYS located at a terminal carbon of a carbon chain?",
+    "opts": [
+      "Because the carbonyl carbon (C=O) is already bonded to a hydrogen atom, leaving only one valence bond available to attach to the rest of the carbon chain",
+      "Because oxygen can form four covalent bonds",
+      "Because aldehydes contain a triple bond",
+      "Because internal carbons cannot bond to oxygen"
+    ],
+    "ans": 0,
+    "rat": "Carbon has 4 bonds: two to oxygen (=O), one to hydrogen (–H), leaving just one bond for an R group—forcing –CHO to the end of the chain."
+  },
+  {
+    "id": 131,
+    "mod": 11,
+    "q": "What are the alternative IUPAC and common names listed for Formaldehyde (CH₂O)?",
+    "opts": [
+      "Methanal (IUPAC) and Formol / Formalin (in aqueous solution)",
+      "Ethanal and Acetaldehyde",
+      "Propanone and Acetone",
+      "Methanoic acid and Vinegar"
+    ],
+    "ans": 0,
+    "rat": "CH2O is systematically named methanal and commonly called formaldehyde (or formalin/formol in aqueous solution)."
+  },
+  {
+    "id": 132,
+    "mod": 11,
+    "q": "In Benedict's Cuprous Oxide test on formaldehyde, what chemical species is formed that produces the red/orange precipitate?",
+    "opts": [
+      "Copper(I) oxide (Cu2O) formed by reduction of Copper(II) ions",
+      "Copper(II) hydroxide (Cu(OH)2)",
+      "Metallic silver (Ag)",
+      "Ammonium phosphomolybdate"
+    ],
+    "ans": 0,
+    "rat": "Aldehydes reduce Cu²⁺ in Benedict's alkaline citrate complex to insoluble red/orange cuprous oxide (Cu2O)."
+  },
+  {
+    "id": 133,
+    "mod": 12,
+    "q": "What percentage of Acetic acid (CH₃COOH) is present in commercial Vinegar, and what are its characteristic sensory and litmus properties?",
+    "opts": [
+      "4–6% acetic acid; pungent vinegar-like odor, sour taste, turns blue litmus RED (red litmus stays red)",
+      "35–40% acetic acid; sweet banana odor, turns red litmus blue",
+      "96% acetic acid; odorless, neutral pH 7.0",
+      "0.01% acetic acid; bitter taste, turns phenolphthalein pink"
+    ],
+    "ans": 0,
+    "rat": "Household vinegar is a 4–6% aqueous solution of weak acetic acid with a sour taste, pungent odor, and acidic litmus reaction."
+  },
+  {
+    "id": 134,
+    "mod": 12,
+    "q": "In the Basic Ferric Acetate Formation test for Acetic acid, what reagents are added in sequence and what final precipitate confirms the carboxylate group?",
+    "opts": [
+      "Neutralize acetic acid with 6N NaOH (forming CH3COONa), add 100% Ferric chloride (FeCl3), and boil → a brownish-red (reddish-brown) precipitate of basic ferric acetate settles out",
+      "Add concentrated H2SO4 and ethanol → a bright green precipitate forms",
+      "Add silver nitrate and ammonia → a shiny silver mirror forms",
+      "Add lead acetate → a black PbS precipitate forms"
+    ],
+    "ans": 0,
+    "rat": "Neutralizing CH3COOH to acetate (CH3COO⁻) followed by Fe³⁺ and boiling yields a characteristic reddish-brown basic ferric acetate complex precipitate."
+  },
+  {
+    "id": 135,
+    "mod": 12,
+    "q": "Why is the reaction mixture boiled and then allowed to cool during the Basic Ferric Acetate test?",
+    "opts": [
+      "Heating momentarily increases solubility so the ferric acetate complex fully forms, and cooling allows the brownish-red precipitate to settle effectively",
+      "Boiling converts ferric chloride into metallic iron",
+      "Boiling evaporates all the acetic acid before it can react",
+      "Cooling turns the precipitate into a colorless gas"
+    ],
+    "ans": 0,
+    "rat": "Boiling promotes complete complexation/hydrolysis to basic ferric acetate, while cooling aids sedimentation of the reddish-brown solid."
+  },
+  {
+    "id": 136,
+    "mod": 12,
+    "q": "When Vinegar is evaporated to dryness in a dish, a small solid residue remains that does not evaporate and reacts slightly or stays unchanged with 6N NaOH. What does this confirm?",
+    "opts": [
+      "The presence of non-volatile inorganic substances (minerals/salts/additives) in vinegar, distinguishing it from pure acetic acid",
+      "That vinegar consists of 100% pure volatile ethanol",
+      "That acetic acid polymerizes into solid plastic",
+      "That vinegar contains dissolved mercury"
+    ],
+    "ans": 0,
+    "rat": "Pure acetic acid and water evaporate completely; any non-volatile residue remaining after evaporation indicates dissolved inorganic minerals/salts."
+  },
+  {
+    "id": 137,
+    "mod": 12,
+    "q": "In the Ethyl Acetate esterification test, what are the TWO specific functions of adding concentrated Sulfuric acid (H₂SO₄)?",
+    "opts": [
+      "It acts as both an acid catalyst AND a dehydrating agent (removing water to shift equilibrium toward ester formation)",
+      "It acts as the reducing agent and neutralizing base",
+      "It provides the fruity banana odor directly",
+      "It precipitates sodium sulfate crystals"
+    ],
+    "ans": 0,
+    "rat": "Concentrated H2SO4 protonates the carbonyl oxygen (catalysis) and absorbs H2O (Le Chatelier shift) in Fischer esterification."
+  },
+  {
+    "id": 138,
+    "mod": 12,
+    "q": "What two observations confirm the formation of Ethyl acetate when the heated mixture of acetic acid, ethanol, and H₂SO₄ is poured into cold water?",
+    "opts": [
+      "A sweet, fruity (or nail polish-like) odor and a colorless oily layer floating on top of the water",
+      "A pungent rotten-egg smell and a heavy black precipitate at the bottom",
+      "A shiny silver mirror coating the beaker",
+      "Brisk CO2 bubbling with a deep purple color"
+    ],
+    "ans": 0,
+    "rat": "Esters are less dense than water and poorly water-soluble, forming a fragrant oily layer on top of cold water."
+  },
+  {
+    "id": 139,
+    "mod": 12,
+    "q": "Match the four esters synthesized in Experiment 11 (Esters Post-Lab) to their reacting pairs and characteristic odors: (1) Acetic acid + Ethyl alcohol, (2) Salicylic acid + Methyl alcohol, (3) Acetic acid + Amyl alcohol, (4) Butyric acid + Ethyl alcohol:",
+    "opts": [
+      "(1) Ethyl acetate (nail polish/fruity); (2) Methyl salicylate (sweet wintergreen); (3) Amyl acetate (banana); (4) Ethyl butanoate (pineapple)",
+      "(1) Methyl salicylate (banana); (2) Ethyl acetate (pineapple); (3) Ethyl butanoate (wintergreen); (4) Amyl acetate (vinegar)",
+      "(1) Formic acid (fishy); (2) Acetone (almond); (3) Formalin (mint); (4) Ethanol (garlic)",
+      "All four esters smell like rotten eggs"
+    ],
+    "ans": 0,
+    "rat": "Ethyl acetate = fruity/nail polish; methyl salicylate = wintergreen; amyl (isoamyl) acetate = banana; ethyl butanoate = pineapple."
+  },
+  {
+    "id": 140,
+    "mod": 12,
+    "q": "What is 'Transesterification' and what is its major industrial application mentioned in Experiment 11?",
+    "opts": [
+      "Exchanging the alkoxy group of an ester with another alcohol; used to produce biodiesel by reacting triglycerides (fats/oils) with methanol or ethanol",
+      "Heating a carboxylic acid with zinc metal to make hydrogen gas",
+      "Oxidizing ethanol into acetic acid using potassium dichromate",
+      "Neutralizing HCl with NaOH to make table salt"
+    ],
+    "ans": 0,
+    "rat": "Transesterification converts plant/animal triglycerides + methanol/ethanol into fatty acid methyl/ethyl esters (biodiesel) and glycerol."
+  },
+  {
+    "id": 141,
+    "mod": 12,
+    "q": "What is 'Saponification' of an ester (such as triglycerides in fats and oils)?",
+    "opts": [
+      "Base-catalyzed hydrolysis of esters using a strong base (NaOH or KOH) to produce carboxylate salts (soap) and glycerol/alcohol",
+      "Acid-catalyzed formation of an ester from a carboxylic acid and alcohol",
+      "Reduction of an ester with LiAlH4 to a primary alcohol",
+      "Polymerization of formaldehyde into paraformaldehyde"
+    ],
+    "ans": 0,
+    "rat": "Saponification cleaves ester bonds irreversibly in strong base (NaOH/KOH) to form soap (sodium/potassium carboxylate salts)."
+  },
+  {
+    "id": 142,
+    "mod": 12,
+    "q": "What products are formed when Acetic acid reacts with (1) Sodium hydroxide (NaOH) and (2) Zinc metal (Zn)?",
+    "opts": [
+      "(1) Sodium acetate (CH3COONa) + water; (2) Zinc acetate + hydrogen gas (H2)",
+      "(1) Ethyl acetate + O2; (2) Zinc oxide + CO2",
+      "(1) Methane + Na2CO3; (2) Zinc chloride + H2O",
+      "Acetic acid does not react with either NaOH or Zn"
+    ],
+    "ans": 0,
+    "rat": "CH3COOH + NaOH → CH3COONa + H2O (neutralization); 2CH3COOH + Zn → Zn(CH3COO)2 + H2(g) (active metal displacement)."
+  },
+  {
+    "id": 143,
+    "mod": 12,
+    "q": "How do the boiling points and water solubilities of Esters compare to similar-sized Carboxylic Acids and Alcohols?",
+    "opts": [
+      "Esters have LOWER boiling points and LOWER water solubility (higher solubility in organic solvents) because esters lack O–H hydrogen-bond donor groups",
+      "Esters have MUCH HIGHER boiling points than carboxylic acids because esters form triple dimers",
+      "Esters are completely nonpolar gases at room temperature",
+      "Esters are more acidic than sulfuric acid"
+    ],
+    "ans": 0,
+    "rat": "Without an O–H bond, esters cannot form intermolecular hydrogen bonds with themselves, lowering their boiling points and making them ideal for organic solvent extraction of fragrances."
+  },
+  {
+    "id": 144,
+    "mod": 12,
+    "q": "What happens when an ester reacts with an amine in the presence of acid or base (aminolysis of esters)?",
+    "opts": [
+      "The ester is converted into an amide (and an alcohol)",
+      "The ester is converted into an alkane",
+      "The ester is converted into a ketone",
+      "The ester is converted into a phenol"
+    ],
+    "ans": 0,
+    "rat": "Nucleophilic acyl substitution of an ester with an amine replaces the –OR′ group with –NR2, forming an amide."
+  }
+];
+
+    // =========================================================================
+    // STORAGE KEYS & APPLICATION STATE (SCOPED FOR INORG_Lab)
+    // =========================================================================
+    const BANK_STORAGE_KEY = 'inorg_lab_v1_question_bank';
+    const SESSION_STORAGE_KEY = 'inorg_lab_v1_session_state';
+    const MAX_MOD = 12;
+
+    let questionBank = [];
+    let session = {
+      mode: 'study',          // 'study' | 'exam'
+      moduleFilter: 'ALL',    // 'ALL' | '1'..'12' | 'FLAGGED' | 'MISSED'
+      subsetSize: 'ALL',      // 'ALL' | '25' | '50' | '100'
+      sessionOrder: [],
+      optionOrders: {},
+      currentIndex: 0,
+      answers: {},
+      flagged: {},
+      examSubmitted: false,
+      examStartTime: Date.now()
+    };
+
+    // =========================================================================
+    // UTILITY: FISHER-YATES SHUFFLE & DEEP CLONE
+    // =========================================================================
+    function cloneDefaultBank() {
+      return DEFAULT_QUESTIONS.map(item => ({
+        id: item.id,
+        mod: item.mod,
+        q: item.q,
+        opts: [...item.opts],
+        ans: item.ans,
+        rat: item.rat,
+        custom: false
+      }));
+    }
+
+    function fisherYatesShuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toastBanner');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    // =========================================================================
+    // PERSISTENCE (LOCALSTORAGE)
+    // =========================================================================
+    function saveBank() {
+      try {
+        localStorage.setItem(BANK_STORAGE_KEY, JSON.stringify(questionBank));
+      } catch (e) {
+        console.warn('Could not save bank:', e);
+      }
+    }
+
+    function saveSession() {
+      try {
+        localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(session));
+      } catch (e) {
+        console.warn('Could not save session:', e);
+      }
+    }
+
+    function initAppData() {
+      try {
+        const savedBank = localStorage.getItem(BANK_STORAGE_KEY);
+        if (savedBank) {
+          const parsedBank = JSON.parse(savedBank);
+          if (Array.isArray(parsedBank) && parsedBank.length > 0) {
+            questionBank = parsedBank;
+          } else {
+            questionBank = cloneDefaultBank();
+          }
+        } else {
+          questionBank = cloneDefaultBank();
+        }
+      } catch (e) {
+        questionBank = cloneDefaultBank();
+      }
+
+      try {
+        const savedSession = localStorage.getItem(SESSION_STORAGE_KEY);
+        if (savedSession) {
+          const parsedSession = JSON.parse(savedSession);
+          session = { ...session, ...parsedSession };
+        }
+      } catch (e) {
+        console.warn('Could not parse saved session:', e);
+      }
+
+      rebuildSessionOrder(false);
+    }
+
+    // =========================================================================
+    // SESSION ORDER & OPTION PERMUTATION ENGINE
+    // =========================================================================
+    function rebuildSessionOrder(shouldShuffleQuestions = false, shouldShuffleOptions = false) {
+      let candidates = [...questionBank];
+
+      if (session.moduleFilter === 'FLAGGED') {
+        candidates = candidates.filter(q => !!session.flagged[q.id]);
+      } else if (session.moduleFilter === 'MISSED') {
+        candidates = candidates.filter(q => session.answers[q.id] !== undefined && session.answers[q.id] !== q.ans);
+      } else if (session.moduleFilter !== 'ALL') {
+        const modNum = parseInt(session.moduleFilter, 10);
+        candidates = candidates.filter(q => q.mod === modNum);
+      }
+
+      if (shouldShuffleQuestions) {
+        candidates = fisherYatesShuffle(candidates);
+      } else if (session.sessionOrder && session.sessionOrder.length > 0) {
+        const orderMap = new Map();
+        session.sessionOrder.forEach((id, idx) => orderMap.set(id, idx));
+        candidates.sort((a, b) => {
+          const idxA = orderMap.has(a.id) ? orderMap.get(a.id) : 999999 + a.id;
+          const idxB = orderMap.has(b.id) ? orderMap.get(b.id) : 999999 + b.id;
+          return idxA - idxB;
+        });
+      }
+
+      if (session.subsetSize !== 'ALL') {
+        const limit = parseInt(session.subsetSize, 10);
+        if (!isNaN(limit) && candidates.length > limit) {
+          candidates = candidates.slice(0, limit);
+        }
+      }
+
+      session.sessionOrder = candidates.map(q => q.id);
+
+      questionBank.forEach(q => {
+        if (shouldShuffleOptions || !Array.isArray(session.optionOrders[q.id]) || session.optionOrders[q.id].length !== 4) {
+          session.optionOrders[q.id] = shouldShuffleOptions
+            ? fisherYatesShuffle([0, 1, 2, 3])
+            : [0, 1, 2, 3];
+        }
+      });
+
+      if (session.currentIndex >= session.sessionOrder.length) {
+        session.currentIndex = 0;
+      }
+
+      saveSession();
+    }
+
+    function getActiveSessionQuestions() {
+      const bankMap = new Map(questionBank.map(q => [q.id, q]));
+      return session.sessionOrder.map(id => bankMap.get(id)).filter(Boolean);
+    }
+
+    // =========================================================================
+    // DOM REFERENCES
+    // =========================================================================
+    const elModuleFilter = document.getElementById('moduleFilter');
+    const elSubsetSelect = document.getElementById('subsetSelect');
+    const elModeStudy = document.getElementById('modeStudy');
+    const elModeExam = document.getElementById('modeExam');
+    const elTotalBankBadge = document.getElementById('totalBankBadge');
+    const elNavBadge = document.getElementById('navBadge');
+    const elTopProgressBar = document.getElementById('topProgressBar');
+
+    const elStatAnswered = document.getElementById('statAnswered');
+    const elStatTotal = document.getElementById('statTotal');
+    const elStatScoreWrap = document.getElementById('statScoreWrap');
+    const elStatCorrect = document.getElementById('statCorrect');
+    const elStatPercent = document.getElementById('statPercent');
+    const elStatFlagged = document.getElementById('statFlagged');
+
+    const elExamTimerWrap = document.getElementById('examTimerWrap');
+    const elExamTimerDisplay = document.getElementById('examTimerDisplay');
+    const elBtnSubmitExam = document.getElementById('btnSubmitExam');
+
+    const elNavigatorPanel = document.getElementById('navigatorPanel');
+    const elNavigatorGrid = document.getElementById('navigatorGrid');
+
+    const elQuestionCard = document.getElementById('questionCard');
+    const elQNumberBadge = document.getElementById('qNumberBadge');
+    const elQModuleTag = document.getElementById('qModuleTag');
+    const elQCustomTag = document.getElementById('qCustomTag');
+    const elBtnFlagQuestion = document.getElementById('btnFlagQuestion');
+    const elFlagIcon = document.getElementById('flagIcon');
+    const elFlagText = document.getElementById('flagText');
+    const elQStem = document.getElementById('qStem');
+    const elOptionsContainer = document.getElementById('optionsContainer');
+    const elRationaleBox = document.getElementById('rationaleBox');
+    const elRationaleHeader = document.getElementById('rationaleHeader');
+    const elRationaleText = document.getElementById('rationaleText');
+
+    const elBtnPrev = document.getElementById('btnPrev');
+    const elBtnNext = document.getElementById('btnNext');
+    const elResultsSection = document.getElementById('resultsSection');
+
+    // =========================================================================
+    // UI RENDERING
+    // =========================================================================
+    function updateHeaderAndStats() {
+      const activeList = getActiveSessionQuestions();
+      const totalSession = activeList.length;
+      let answeredCount = 0;
+      let correctCount = 0;
+      let flaggedCount = 0;
+
+      activeList.forEach(q => {
+        if (session.answers[q.id] !== undefined) {
+          answeredCount++;
+          if (session.answers[q.id] === q.ans) correctCount++;
+        }
+        if (session.flagged[q.id]) flaggedCount++;
+      });
+
+      const pct = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
+
+      elTotalBankBadge.textContent = questionBank.length;
+      document.getElementById('tabBankCount').textContent = questionBank.length;
+      elStatAnswered.textContent = answeredCount;
+      elStatTotal.textContent = totalSession;
+      elStatCorrect.textContent = correctCount;
+      elStatPercent.textContent = `${pct}%`;
+      elStatFlagged.textContent = flaggedCount;
+      elNavBadge.textContent = `${answeredCount}/${totalSession}`;
+
+      const progressPct = totalSession > 0 ? (answeredCount / totalSession) * 100 : 0;
+      elTopProgressBar.style.width = `${progressPct}%`;
+
+      if (session.mode === 'exam' && !session.examSubmitted) {
+        elStatScoreWrap.classList.add('hidden');
+      } else {
+        elStatScoreWrap.classList.remove('hidden');
+      }
+
+      elModuleFilter.value = session.moduleFilter;
+      elSubsetSelect.value = session.subsetSize;
+
+      if (session.mode === 'study') {
+        elModeStudy.className = 'py-2 px-2.5 rounded-lg text-xs sm:text-sm font-bold transition bg-white text-brand-900 shadow-sm';
+        elModeExam.className = 'py-2 px-2.5 rounded-lg text-xs sm:text-sm font-bold transition text-slate-600 hover:text-slate-900';
+        elExamTimerWrap.classList.add('hidden');
+        elExamTimerWrap.classList.remove('flex');
+        elBtnSubmitExam.textContent = 'Score Summary';
+      } else {
+        elModeExam.className = 'py-2 px-2.5 rounded-lg text-xs sm:text-sm font-bold transition bg-white text-brand-900 shadow-sm';
+        elModeStudy.className = 'py-2 px-2.5 rounded-lg text-xs sm:text-sm font-bold transition text-slate-600 hover:text-slate-900';
+        elExamTimerWrap.classList.remove('hidden');
+        elExamTimerWrap.classList.add('flex');
+        elBtnSubmitExam.textContent = session.examSubmitted ? 'View Results' : 'Submit Exam';
+      }
+    }
+
+    function renderNavigatorGrid() {
+      const list = getActiveSessionQuestions();
+      elNavigatorGrid.innerHTML = '';
+
+      list.forEach((q, idx) => {
+        const userAns = session.answers[q.id];
+        const isAnswered = userAns !== undefined;
+        const isCorrect = isAnswered && userAns === q.ans;
+        const isFlagged = !!session.flagged[q.id];
+        const isCurrent = idx === session.currentIndex;
+
+        let btnStyle = 'bg-slate-100 text-slate-700 border-slate-300 hover:bg-slate-200';
+        if (isAnswered) {
+          if (session.mode === 'exam' && !session.examSubmitted) {
+            btnStyle = 'bg-brand-600 text-white border-brand-700';
+          } else {
+            btnStyle = isCorrect
+              ? 'bg-emerald-500 text-white border-emerald-600'
+              : 'bg-rose-500 text-white border-rose-600';
+          }
+        }
+
+        const ringClass = isCurrent ? 'ring-2 ring-offset-1 ring-brand-900 font-extrabold' : 'font-semibold';
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `relative py-1.5 rounded-lg text-xs border transition ${btnStyle} ${ringClass}`;
+        btn.textContent = idx + 1;
+
+        if (isFlagged) {
+          const dot = document.createElement('span');
+          dot.className = 'absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-amber-400 border border-white';
+          btn.appendChild(dot);
+        }
+
+        btn.addEventListener('click', () => {
+          session.currentIndex = idx;
+          saveSession();
+          renderQuestion();
+          renderNavigatorGrid();
+        });
+
+        elNavigatorGrid.appendChild(btn);
+      });
+    }
+
+    function renderQuestion() {
+      const list = getActiveSessionQuestions();
+
+      if (list.length === 0) {
+        elQNumberBadge.textContent = '0 Items';
+        elQModuleTag.textContent = 'Filter Empty';
+        elQCustomTag.classList.add('hidden');
+        elQStem.textContent = 'No questions match this filter! Switch back to "All Lab Topics" to continue.';
+        elOptionsContainer.innerHTML = '';
+        elRationaleBox.classList.add('hidden');
+        elBtnPrev.disabled = true;
+        elBtnNext.disabled = true;
+        return;
+      }
+
+      elBtnNext.disabled = false;
+      if (session.currentIndex >= list.length) session.currentIndex = 0;
+      if (session.currentIndex < 0) session.currentIndex = 0;
+
+      const q = list[session.currentIndex];
+      const userAns = session.answers[q.id];
+      const isAnswered = userAns !== undefined;
+      const showFeedback = (session.mode === 'study' && isAnswered) || (session.mode === 'exam' && session.examSubmitted);
+      const perm = session.optionOrders[q.id] || [0, 1, 2, 3];
+
+      elQNumberBadge.textContent = `Question ${session.currentIndex + 1} of ${list.length} (Bank #${q.id})`;
+      elQModuleTag.textContent = MODULES[q.mod] || `Topic ${q.mod}`;
+
+      if (q.custom) {
+        elQCustomTag.classList.remove('hidden');
+      } else {
+        elQCustomTag.classList.add('hidden');
+      }
+
+      elQStem.textContent = q.q;
+
+      if (session.flagged[q.id]) {
+        elFlagIcon.textContent = '★';
+        elFlagText.textContent = 'Flagged';
+        elBtnFlagQuestion.className = 'px-3 py-1.5 rounded-xl text-xs font-bold border border-amber-300 bg-amber-50 text-amber-800 transition flex items-center gap-1';
+      } else {
+        elFlagIcon.textContent = '☆';
+        elFlagText.textContent = 'Flag';
+        elBtnFlagQuestion.className = 'px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 hover:bg-amber-50 text-slate-600 transition flex items-center gap-1';
+      }
+
+      const letters = ['A', 'B', 'C', 'D'];
+      elOptionsContainer.innerHTML = '';
+      let displayedCorrectLetter = 'A';
+
+      perm.forEach((origOptIdx, displayIdx) => {
+        const optText = q.opts[origOptIdx];
+        const isSelected = userAns === origOptIdx;
+        const isCorrectOpt = q.ans === origOptIdx;
+        if (isCorrectOpt) displayedCorrectLetter = letters[displayIdx];
+
+        let cardClass = 'border-slate-200 bg-white hover:bg-slate-50 text-slate-800';
+        let badgeClass = 'bg-slate-100 text-slate-700 border-slate-300';
+        let statusIcon = '';
+
+        if (showFeedback) {
+          if (isCorrectOpt) {
+            cardClass = 'border-emerald-500 bg-emerald-50/80 text-emerald-950 font-semibold';
+            badgeClass = 'bg-emerald-600 text-white border-emerald-600';
+            statusIcon = '<span class="ml-auto text-xs font-extrabold text-emerald-700 flex-shrink-0">✓ Correct</span>';
+          } else if (isSelected && !isCorrectOpt) {
+            cardClass = 'border-rose-500 bg-rose-50/80 text-rose-950';
+            badgeClass = 'bg-rose-600 text-white border-rose-600';
+            statusIcon = '<span class="ml-auto text-xs font-extrabold text-rose-700 flex-shrink-0">✕ Your Pick</span>';
+          } else {
+            cardClass = 'border-slate-200 bg-slate-50/50 text-slate-500';
+          }
+        } else if (isSelected) {
+          cardClass = 'border-brand-600 bg-brand-50 text-brand-950 font-semibold ring-1 ring-brand-600';
+          badgeClass = 'bg-brand-900 text-white border-brand-900';
+        }
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `w-full text-left p-3.5 sm:p-4 rounded-xl border-2 transition flex items-start gap-3 ${cardClass}`;
+        btn.innerHTML = `
+          <span class="w-7 h-7 rounded-lg border flex-shrink-0 flex items-center justify-center text-xs font-extrabold ${badgeClass}">
+            ${letters[displayIdx]}
+          </span>
+          <span class="text-sm sm:text-[15px] leading-snug pt-0.5">${escapeHtml(optText)}</span>
+          ${statusIcon}
+        `;
+
+        btn.addEventListener('click', () => {
+          if (session.mode === 'exam' && session.examSubmitted) return;
+          session.answers[q.id] = origOptIdx;
+          saveSession();
+          updateHeaderAndStats();
+          renderQuestion();
+          renderNavigatorGrid();
+        });
+
+        elOptionsContainer.appendChild(btn);
+      });
+
+      if (showFeedback) {
+        const gotItRight = userAns === q.ans;
+        elRationaleBox.classList.remove('hidden');
+        if (userAns === undefined) {
+          elRationaleBox.className = 'rounded-2xl p-4 border border-amber-200 bg-amber-50 text-sm leading-relaxed space-y-1.5';
+          elRationaleHeader.innerHTML = `<span class="text-amber-800">Unanswered · Correct Answer: ${displayedCorrectLetter}</span>`;
+        } else if (gotItRight) {
+          elRationaleBox.className = 'rounded-2xl p-4 border border-emerald-200 bg-emerald-50 text-sm leading-relaxed space-y-1.5';
+          elRationaleHeader.innerHTML = `<span class="text-emerald-800">✓ Correct! (${displayedCorrectLetter})</span>`;
+        } else {
+          elRationaleBox.className = 'rounded-2xl p-4 border border-rose-200 bg-rose-50 text-sm leading-relaxed space-y-1.5';
+          elRationaleHeader.innerHTML = `<span class="text-rose-800">✕ Incorrect · Correct Answer is ${displayedCorrectLetter}</span>`;
+        }
+        elRationaleText.textContent = q.rat || 'No rationale provided.';
+      } else {
+        elRationaleBox.classList.add('hidden');
+      }
+
+      elBtnPrev.disabled = session.currentIndex === 0;
+      elBtnNext.textContent = session.currentIndex === list.length - 1 ? 'Finish →' : 'Next →';
+    }
+
+    function showResultsSummary() {
+      const activeList = getActiveSessionQuestions();
+      let totalCorrect = 0;
+      const modStats = {};
+      for (let m = 1; m <= MAX_MOD; m++) {
+        modStats[m] = { total: 0, correct: 0 };
+      }
+
+      activeList.forEach(q => {
+        if (!modStats[q.mod]) modStats[q.mod] = { total: 0, correct: 0 };
+        modStats[q.mod].total++;
+        const ans = session.answers[q.id];
+        if (ans !== undefined && ans === q.ans) {
+          totalCorrect++;
+          modStats[q.mod].correct++;
+        }
+      });
+
+      const totalItems = activeList.length;
+      const pct = totalItems > 0 ? Math.round((totalCorrect / totalItems) * 100) : 0;
+
+      document.getElementById('resScoreFraction').textContent = `${totalCorrect} / ${totalItems}`;
+      const elResPct = document.getElementById('resPercentage');
+      const elResBadge = document.getElementById('resRatingBadge');
+      elResPct.textContent = `${pct}%`;
+
+      if (pct >= 75) {
+        elResPct.className = 'text-2xl font-extrabold text-emerald-600';
+        elResBadge.textContent = 'PASSED (≥75% Benchmark)';
+        elResBadge.className = 'text-[11px] font-bold uppercase text-emerald-700';
+      } else {
+        elResPct.className = 'text-2xl font-extrabold text-amber-600';
+        elResBadge.textContent = 'KEEP STUDYING (<75%)';
+        elResBadge.className = 'text-[11px] font-bold uppercase text-amber-700';
+      }
+
+      const breakdownContainer = document.getElementById('moduleBreakdownList');
+      breakdownContainer.innerHTML = '';
+
+      for (let m = 1; m <= MAX_MOD; m++) {
+        const s = modStats[m];
+        if (!s || s.total === 0) continue;
+        const mPct = Math.round((s.correct / s.total) * 100);
+        const barColor = mPct >= 75 ? 'bg-emerald-500' : mPct >= 50 ? 'bg-amber-500' : 'bg-rose-500';
+
+        const card = document.createElement('div');
+        card.className = 'p-3.5 rounded-xl border border-slate-200 bg-slate-50 space-y-2';
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2 text-xs font-bold">
+            <span class="text-slate-800 truncate">${MODULES[m]}</span>
+            <span class="text-slate-900 flex-shrink-0">${s.correct}/${s.total} (${mPct}%)</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
+            <div class="h-full ${barColor} rounded-full" style="width: ${mPct}%"></div>
+          </div>
+        `;
+        breakdownContainer.appendChild(card);
+      }
+
+      elQuestionCard.classList.add('hidden');
+      elResultsSection.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // CUSTOM CONFIRM MODAL
+    // =========================================================================
+    let pendingConfirmAction = null;
+    const elConfirmBanner = document.getElementById('confirmBanner');
+
+    function openConfirm(title, message, onConfirm) {
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmMessage').textContent = message;
+      pendingConfirmAction = onConfirm;
+      elConfirmBanner.classList.remove('hidden');
+    }
+
+    document.getElementById('confirmCancel').addEventListener('click', () => {
+      elConfirmBanner.classList.add('hidden');
+      pendingConfirmAction = null;
+    });
+
+    document.getElementById('confirmProceed').addEventListener('click', () => {
+      elConfirmBanner.classList.add('hidden');
+      if (typeof pendingConfirmAction === 'function') pendingConfirmAction();
+      pendingConfirmAction = null;
+    });
+
+    // =========================================================================
+    // SHUFFLE & RESET MODAL HANDLERS
+    // =========================================================================
+    const elResetModal = document.getElementById('resetModal');
+
+    document.getElementById('btnOpenResetMenu').addEventListener('click', () => {
+      elResetModal.classList.remove('hidden');
+    });
+
+    document.getElementById('closeResetModal').addEventListener('click', () => {
+      elResetModal.classList.add('hidden');
+    });
+
+    function executeResetAndShuffleAll() {
+      session.answers = {};
+      session.flagged = {};
+      session.examSubmitted = false;
+      session.examStartTime = Date.now();
+      session.currentIndex = 0;
+      if (session.moduleFilter === 'MISSED' || session.moduleFilter === 'FLAGGED') {
+        session.moduleFilter = 'ALL';
+      }
+      rebuildSessionOrder(true, true);
+      elResultsSection.classList.add('hidden');
+      elQuestionCard.classList.remove('hidden');
+      updateHeaderAndStats();
+      renderQuestion();
+      renderNavigatorGrid();
+      showToast('Reset & shuffled all questions and A/B/C/D choices!');
+    }
+
+    document.getElementById('actResetAndShuffleAll').addEventListener('click', () => {
+      elResetModal.classList.add('hidden');
+      executeResetAndShuffleAll();
+    });
+
+    document.getElementById('actShuffleChoicesOnly').addEventListener('click', () => {
+      elResetModal.classList.add('hidden');
+      rebuildSessionOrder(false, true);
+      renderQuestion();
+      showToast('Shuffled A/B/C/D option order!');
+    });
+
+    document.getElementById('actResetAnswersOnly').addEventListener('click', () => {
+      elResetModal.classList.add('hidden');
+      session.answers = {};
+      session.examSubmitted = false;
+      session.examStartTime = Date.now();
+      session.currentIndex = 0;
+      saveSession();
+      elResultsSection.classList.add('hidden');
+      elQuestionCard.classList.remove('hidden');
+      updateHeaderAndStats();
+      renderQuestion();
+      renderNavigatorGrid();
+      showToast('Cleared answers while preserving question order.');
+    });
+
+    document.getElementById('btnShuffleFromResults').addEventListener('click', executeResetAndShuffleAll);
+
+    // =========================================================================
+    // MANAGE QUESTION BANK MODAL (ADD / EDIT / REPLACE / IMPORT / EXPORT)
+    // =========================================================================
+    const elManageModal = document.getElementById('manageModal');
+    const elTabAddEdit = document.getElementById('tabAddEdit');
+    const elTabBrowseBank = document.getElementById('tabBrowseBank');
+    const elTabImportExport = document.getElementById('tabImportExport');
+
+    const elQuestionEditorForm = document.getElementById('questionEditorForm');
+    const elBrowseBankPane = document.getElementById('browseBankPane');
+    const elImportExportPane = document.getElementById('importExportPane');
+
+    function switchManageTab(tab) {
+      [elTabAddEdit, elTabBrowseBank, elTabImportExport].forEach(btn => {
+        btn.className = 'px-4 py-2 text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-800';
+      });
+      elQuestionEditorForm.classList.add('hidden');
+      elBrowseBankPane.classList.add('hidden');
+      elImportExportPane.classList.add('hidden');
+
+      if (tab === 'add') {
+        elTabAddEdit.className = 'px-4 py-2 text-xs sm:text-sm font-extrabold border-b-2 border-brand-700 text-brand-900';
+        elQuestionEditorForm.classList.remove('hidden');
+      } else if (tab === 'browse') {
+        elTabBrowseBank.className = 'px-4 py-2 text-xs sm:text-sm font-extrabold border-b-2 border-brand-700 text-brand-900';
+        elBrowseBankPane.classList.remove('hidden');
+        renderBankBrowserList();
+      } else if (tab === 'io') {
+        elTabImportExport.className = 'px-4 py-2 text-xs sm:text-sm font-extrabold border-b-2 border-brand-700 text-brand-900';
+        elImportExportPane.classList.remove('hidden');
+      }
+    }
+
+    function openAddQuestionMode() {
+      document.getElementById('editQuestionId').value = '';
+      document.getElementById('editingBanner').classList.add('hidden');
+      document.getElementById('btnSaveQuestionForm').textContent = 'Add New Question to Bank';
+      const modInt = parseInt(session.moduleFilter, 10);
+      document.getElementById('inpModule').value = (!isNaN(modInt) && modInt >= 1 && modInt <= MAX_MOD) ? String(modInt) : '1';
+      document.getElementById('inpPrompt').value = '';
+      document.getElementById('inpOpt0').value = '';
+      document.getElementById('inpOpt1').value = '';
+      document.getElementById('inpOpt2').value = '';
+      document.getElementById('inpOpt3').value = '';
+      document.getElementById('inpRationale').value = '';
+      document.querySelector('input[name="correctOpt"][value="0"]').checked = true;
+      switchManageTab('add');
+      elManageModal.classList.remove('hidden');
+    }
+
+    function openEditQuestionMode(questionObj) {
+      document.getElementById('editQuestionId').value = String(questionObj.id);
+      document.getElementById('editingBanner').classList.remove('hidden');
+      document.getElementById('editingBannerText').textContent = `Editing / Replacing Question #${questionObj.id}`;
+      document.getElementById('btnSaveQuestionForm').textContent = 'Replace / Update Question';
+      document.getElementById('inpModule').value = String(questionObj.mod);
+      document.getElementById('inpPrompt').value = questionObj.q;
+      document.getElementById('inpOpt0').value = questionObj.opts[0] || '';
+      document.getElementById('inpOpt1').value = questionObj.opts[1] || '';
+      document.getElementById('inpOpt2').value = questionObj.opts[2] || '';
+      document.getElementById('inpOpt3').value = questionObj.opts[3] || '';
+      document.getElementById('inpRationale').value = questionObj.rat || '';
+      const radio = document.querySelector(`input[name="correctOpt"][value="${questionObj.ans}"]`);
+      if (radio) radio.checked = true;
+      switchManageTab('add');
+      elManageModal.classList.remove('hidden');
+    }
+
+    document.getElementById('btnOpenManage').addEventListener('click', openAddQuestionMode);
+    document.getElementById('closeManageModal').addEventListener('click', () => {
+      elManageModal.classList.add('hidden');
+      updateHeaderAndStats();
+      renderQuestion();
+      renderNavigatorGrid();
+    });
+
+    document.getElementById('btnQuickEditCurrent').addEventListener('click', () => {
+      const list = getActiveSessionQuestions();
+      if (!list.length) return;
+      openEditQuestionMode(list[session.currentIndex]);
+    });
+
+    document.getElementById('btnCancelEditMode').addEventListener('click', openAddQuestionMode);
+    elTabAddEdit.addEventListener('click', () => switchManageTab('add'));
+    elTabBrowseBank.addEventListener('click', () => switchManageTab('browse'));
+    elTabImportExport.addEventListener('click', () => switchManageTab('io'));
+
+    elQuestionEditorForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const editIdRaw = document.getElementById('editQuestionId').value;
+      const mod = parseInt(document.getElementById('inpModule').value, 10);
+      const qText = document.getElementById('inpPrompt').value.trim();
+      const opts = [
+        document.getElementById('inpOpt0').value.trim(),
+        document.getElementById('inpOpt1').value.trim(),
+        document.getElementById('inpOpt2').value.trim(),
+        document.getElementById('inpOpt3').value.trim()
+      ];
+      const ans = parseInt(document.querySelector('input[name="correctOpt"]:checked').value, 10);
+      const rat = document.getElementById('inpRationale').value.trim();
+
+      if (!qText || opts.some(o => !o)) return;
+
+      if (editIdRaw) {
+        const targetId = parseInt(editIdRaw, 10);
+        const idx = questionBank.findIndex(item => item.id === targetId);
+        if (idx !== -1) {
+          questionBank[idx] = { id: targetId, mod, q: qText, opts, ans, rat, custom: true };
+          delete session.answers[targetId];
+          session.optionOrders[targetId] = [0, 1, 2, 3];
+          saveBank();
+          saveSession();
+          showToast(`Question #${targetId} replaced!`);
+          openAddQuestionMode();
+        }
+      } else {
+        const maxId = questionBank.reduce((m, item) => Math.max(m, item.id), 0);
+        const newId = maxId + 1;
+        questionBank.push({ id: newId, mod, q: qText, opts, ans, rat, custom: true });
+        session.optionOrders[newId] = [0, 1, 2, 3];
+        if (session.moduleFilter === 'ALL' || parseInt(session.moduleFilter, 10) === mod) {
+          session.sessionOrder.push(newId);
+        }
+        saveBank();
+        saveSession();
+        showToast(`Added new Question #${newId}!`);
+        openAddQuestionMode();
+      }
+      updateHeaderAndStats();
+    });
+
+    function renderBankBrowserList() {
+      const search = document.getElementById('bankSearchInput').value.toLowerCase().trim();
+      const modFilter = document.getElementById('bankModFilter').value;
+      const container = document.getElementById('bankListContainer');
+      container.innerHTML = '';
+
+      const filtered = questionBank.filter(item => {
+        const matchesMod = modFilter === 'ALL' || item.mod === parseInt(modFilter, 10);
+        const matchesText = !search ||
+          item.q.toLowerCase().includes(search) ||
+          item.opts.some(o => o.toLowerCase().includes(search)) ||
+          String(item.id) === search;
+        return matchesMod && matchesText;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = '<p class="text-xs text-slate-500 py-4 text-center">No matching questions found.</p>';
+        return;
+      }
+
+      filtered.forEach(item => {
+        const row = document.createElement('div');
+        row.className = 'p-3 rounded-xl border border-slate-200 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-2.5';
+        row.innerHTML = `
+          <div class="space-y-1 min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-md bg-slate-800 text-white text-[11px] font-bold">#${item.id}</span>
+              <span class="text-[11px] font-semibold text-brand-700">${MODULES[item.mod]}</span>
+              ${item.custom ? '<span class="px-1.5 py-0.5 rounded bg-purple-100 text-purple-800 text-[10px] font-bold">Edited/Custom</span>' : ''}
+            </div>
+            <p class="text-xs sm:text-sm font-semibold text-slate-800 line-clamp-2">${escapeHtml(item.q)}</p>
+          </div>
+          <div class="flex items-center gap-1.5 flex-shrink-0">
+            <button type="button" class="btn-edit-item px-3 py-1.5 rounded-lg text-xs font-bold bg-brand-50 hover:bg-brand-100 text-brand-900 border border-brand-200">
+              Edit / Replace
+            </button>
+            <button type="button" class="btn-del-item px-2.5 py-1.5 rounded-lg text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200">
+              Delete
+            </button>
+          </div>
+        `;
+
+        row.querySelector('.btn-edit-item').addEventListener('click', () => openEditQuestionMode(item));
+        row.querySelector('.btn-del-item').addEventListener('click', () => {
+          if (questionBank.length <= 1) {
+            showToast('Cannot delete the last remaining question.');
+            return;
+          }
+          openConfirm(
+            `Delete Question #${item.id}?`,
+            'This will remove the question from your bank until you restore defaults.',
+            () => {
+              questionBank = questionBank.filter(q => q.id !== item.id);
+              session.sessionOrder = session.sessionOrder.filter(id => id !== item.id);
+              delete session.answers[item.id];
+              delete session.flagged[item.id];
+              saveBank();
+              saveSession();
+              renderBankBrowserList();
+              updateHeaderAndStats();
+              showToast(`Deleted Question #${item.id}.`);
+            }
+          );
+        });
+
+        container.appendChild(row);
+      });
+    }
+
+    document.getElementById('bankSearchInput').addEventListener('input', renderBankBrowserList);
+    document.getElementById('bankModFilter').addEventListener('change', renderBankBrowserList);
+
+    document.getElementById('btnExportJson').addEventListener('click', () => {
+      const dataStr = JSON.stringify(questionBank, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'INORG_Lab_Question_Bank.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Exported INORG_Lab_Question_Bank.json');
+    });
+
+    document.getElementById('importJsonFile').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        document.getElementById('importJsonText').value = ev.target.result;
+      };
+      reader.readAsText(file);
+    });
+
+    function processJsonImport(replaceEntireBank) {
+      const raw = document.getElementById('importJsonText').value.trim();
+      if (!raw) {
+        showToast('Paste JSON or choose a .json file first.');
+        return;
+      }
+      try {
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed) || parsed.length === 0) {
+          throw new Error('JSON must be a non-empty array of question objects.');
+        }
+
+        const sanitized = parsed.map((item, idx) => {
+          if (!item.q || !Array.isArray(item.opts) || item.opts.length !== 4 || typeof item.ans !== 'number') {
+            throw new Error(`Invalid format at item ${idx + 1}. Required: q, opts[4], ans(0-3).`);
+          }
+          return {
+            id: idx + 1,
+            mod: (item.mod >= 1 && item.mod <= MAX_MOD) ? parseInt(item.mod, 10) : 1,
+            q: String(item.q).trim(),
+            opts: item.opts.map(o => String(o).trim()),
+            ans: Math.min(3, Math.max(0, parseInt(item.ans, 10))),
+            rat: item.rat ? String(item.rat).trim() : '',
+            custom: true
+          };
+        });
+
+        if (replaceEntireBank) {
+          questionBank = sanitized;
+          session.answers = {};
+          session.flagged = {};
+          session.optionOrders = {};
+          session.sessionOrder = [];
+          session.currentIndex = 0;
+        } else {
+          let nextId = questionBank.reduce((m, item) => Math.max(m, item.id), 0) + 1;
+          sanitized.forEach(item => {
+            item.id = nextId++;
+            questionBank.push(item);
+          });
+        }
+
+        saveBank();
+        rebuildSessionOrder(false, false);
+        updateHeaderAndStats();
+        renderQuestion();
+        renderNavigatorGrid();
+        document.getElementById('importJsonText').value = '';
+        showToast(`${replaceEntireBank ? 'Replaced bank with' : 'Appended'} ${sanitized.length} questions!`);
+      } catch (err) {
+        showToast('Import Error: ' + err.message);
+      }
+    }
+
+    document.getElementById('btnImportAppend').addEventListener('click', () => processJsonImport(false));
+    document.getElementById('btnImportReplaceAll').addEventListener('click', () => {
+      openConfirm(
+        'Replace Entire Question Bank?',
+        'This will overwrite all current questions with the imported JSON list.',
+        () => processJsonImport(true)
+      );
+    });
+
+    document.getElementById('btnRestoreDefaultBank').addEventListener('click', () => {
+      openConfirm(
+        'Restore Default 144 Lab Questions?',
+        'This will erase all custom edits/additions and restore the original 144-item INORG_Lab bank.',
+        () => {
+          questionBank = cloneDefaultBank();
+          session.answers = {};
+          session.flagged = {};
+          session.optionOrders = {};
+          session.sessionOrder = [];
+          session.moduleFilter = 'ALL';
+          session.subsetSize = 'ALL';
+          session.currentIndex = 0;
+          saveBank();
+          rebuildSessionOrder(false, false);
+          updateHeaderAndStats();
+          renderQuestion();
+          renderNavigatorGrid();
+          showToast('Restored original 144-item INORG_Lab bank!');
+        }
+      );
+    });
+
+    // =========================================================================
+    // MAIN FILTER, NAVIGATION & TIMER EVENTS
+    // =========================================================================
+    elModuleFilter.addEventListener('change', (e) => {
+      session.moduleFilter = e.target.value;
+      session.currentIndex = 0;
+      rebuildSessionOrder(false, false);
+      elResultsSection.classList.add('hidden');
+      elQuestionCard.classList.remove('hidden');
+      updateHeaderAndStats();
+      renderQuestion();
+      renderNavigatorGrid();
+    });
+
+    elSubsetSelect.addEventListener('change', (e) => {
+      session.subsetSize = e.target.value;
+      session.currentIndex = 0;
+      rebuildSessionOrder(true, false);
+      elResultsSection.classList.add('hidden');
+      elQuestionCard.classList.remove('hidden');
+      updateHeaderAndStats();
+      renderQuestion();
+      renderNavigatorGrid();
+    });
+
+    elModeStudy.addEventListener('click', () => {
+      session.mode = 'study';
+      saveSession();
+      updateHeaderAndStats();
+      renderQuestion();
+      renderNavigatorGrid();
+    });
+
+    elModeExam.addEventListener('click', () => {
+      session.mode = 'exam';
+      if (!session.examStartTime) session.examStartTime = Date.now();
+      saveSession();
+      updateHeaderAndStats();
+      renderQuestion();
+      renderNavigatorGrid();
+    });
+
+    document.getElementById('btnToggleNav').addEventListener('click', () => {
+      elNavigatorPanel.classList.toggle('hidden');
+      renderNavigatorGrid();
+    });
+
+    elBtnFlagQuestion.addEventListener('click', () => {
+      const list = getActiveSessionQuestions();
+      if (!list.length) return;
+      const q = list[session.currentIndex];
+      if (session.flagged[q.id]) {
+        delete session.flagged[q.id];
+      } else {
+        session.flagged[q.id] = true;
+      }
+      saveSession();
+      updateHeaderAndStats();
+      renderQuestion();
+      renderNavigatorGrid();
+    });
+
+    elBtnPrev.addEventListener('click', () => {
+      if (session.currentIndex > 0) {
+        session.currentIndex--;
+        saveSession();
+        renderQuestion();
+        renderNavigatorGrid();
+      }
+    });
+
+    elBtnNext.addEventListener('click', () => {
+      const list = getActiveSessionQuestions();
+      if (session.currentIndex < list.length - 1) {
+        session.currentIndex++;
+        saveSession();
+        renderQuestion();
+        renderNavigatorGrid();
+      } else {
+        if (session.mode === 'exam' && !session.examSubmitted) {
+          session.examSubmitted = true;
+          saveSession();
+          updateHeaderAndStats();
+        }
+        showResultsSummary();
+      }
+    });
+
+    elBtnSubmitExam.addEventListener('click', () => {
+      const activeList = getActiveSessionQuestions();
+      if (session.mode === 'exam' && !session.examSubmitted) {
+        const answeredCount = activeList.filter(q => session.answers[q.id] !== undefined).length;
+        openConfirm(
+          'Submit Timed Exam?',
+          `You have answered ${answeredCount} of ${activeList.length} items in this session. Submitting will grade all items and reveal rationales.`,
+          () => {
+            session.examSubmitted = true;
+            saveSession();
+            updateHeaderAndStats();
+            showResultsSummary();
+          }
+        );
+      } else {
+        showResultsSummary();
+      }
+    });
+
+    document.getElementById('btnBackToQuestions').addEventListener('click', () => {
+      elResultsSection.classList.add('hidden');
+      elQuestionCard.classList.remove('hidden');
+      renderQuestion();
+      renderNavigatorGrid();
+    });
+
+    document.getElementById('btnFilterMissed').addEventListener('click', () => {
+      session.moduleFilter = 'MISSED';
+      session.subsetSize = 'ALL';
+      session.currentIndex = 0;
+      rebuildSessionOrder(false, false);
+      elResultsSection.classList.add('hidden');
+      elQuestionCard.classList.remove('hidden');
+      updateHeaderAndStats();
+      renderQuestion();
+      renderNavigatorGrid();
+    });
+
+    document.getElementById('btnDownloadApp').addEventListener('click', () => {
+      const docClone = document.documentElement.cloneNode(true);
+      const htmlContent = '<!DOCTYPE html>\n' + docClone.outerHTML;
+      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Downloaded standalone index.html file!');
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!elConfirmBanner.classList.contains('hidden') || !elManageModal.classList.contains('hidden') || !elResetModal.classList.contains('hidden')) return;
+      if (e.key === 'ArrowRight') elBtnNext.click();
+      if (e.key === 'ArrowLeft') elBtnPrev.click();
+    });
+
+    let touchStartX = 0;
+    elQuestionCard.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    elQuestionCard.addEventListener('touchend', (e) => {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 65) {
+        if (diff < 0) elBtnNext.click();
+        else elBtnPrev.click();
+      }
+    }, { passive: true });
+
+    setInterval(() => {
+      if (session.mode === 'exam' && !session.examSubmitted) {
+        const elapsedSec = Math.floor((Date.now() - session.examStartTime) / 1000);
+        const mins = String(Math.floor(elapsedSec / 60)).padStart(2, '0');
+        const secs = String(elapsedSec % 60).padStart(2, '0');
+        elExamTimerDisplay.textContent = `${mins}:${secs}`;
+      }
+    }, 1000);
+
+    // =========================================================================
+    // BOOTSTRAP APP
+    // =========================================================================
+    initAppData();
+    updateHeaderAndStats();
+    renderQuestion();
+    renderNavigatorGrid();
+  </script>
+</body>
+</html>
